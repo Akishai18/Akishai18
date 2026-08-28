@@ -44,7 +44,7 @@ I’m a developer on a mission to create, innovate, and push the boundaries of w
 ## Let's Connect!
 - 📧 Email: [akishais18@gmail.com](mailto:akishais18@gmail.com)  
 - 🔗 LinkedIn: [Akishai Sabaratnasarma](https://www.linkedin.com/in/akishai-sabaratnasarma-300857182/)  
-- 🌐 Personal Website: [akishai18.github.io](https://akishai18.github.io)
+- 🌐 Personal Website: [akishai18.com](https://akishai.com)
 
 <!--
 
