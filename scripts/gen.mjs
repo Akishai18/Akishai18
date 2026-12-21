@@ -59,7 +59,7 @@ const ICONS = {
 export const BUTTONS = [
   { id: 'linkedin', label: 'LinkedIn', icon: 'linkedin', href: 'https://linkedin.com/in/akishai' },
   { id: 'resume', label: 'Résumé', icon: 'resume', href: 'https://akishai.com/resume.pdf' },
-  { id: 'site', label: 'akishai.com', href: 'https://akishai.com', lit: true },
+  { id: 'site', label: 'akishai.com', href: 'https://akishai.com' },
   { id: 'email', label: 'Email', icon: 'mail', href: 'mailto:akishais18@gmail.com' },
   { id: 'x', label: '', icon: 'x', href: 'https://x.com/Akishai_S' },
 ];
