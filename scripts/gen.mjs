@@ -108,7 +108,7 @@ function heading(theme, label) {
   <path transform="translate(0 ${fs * .86})" d="${lbl.d}" fill="${T.ink}"/>
   <rect x="0" y="${H - 3}" width="${W}" height="2" rx="1" fill="${T.rule}"/></svg>`;
 }
-export const HEADINGS = ['Technologies & Tools'];
+export const HEADINGS = ['A Little About Me', 'Technologies & Tools'];
 /* the row label: the site's kicker, small caps with a short orange tick */
 function kicker(theme, label) {
   const T = THEMES[theme], fs = 11, up = label.toUpperCase(), lbl = text(F.sign, up, 0, 0, fs, .14), H = 18, tick = 14, gap = 8;

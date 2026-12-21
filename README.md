@@ -22,6 +22,8 @@
 
 I'm an engineer and builder on a mission to push the boundaries of what's possible through technology. Across the years I've worked at three startups, built my own products, published research, started a hardware community and kept competing globally. Most of my work sits at the intersection of AI, machine learning and quantitative finance, and that's where I intend to continue building.
 
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-a-little-about-me-dark.svg"><img src="assets/h-a-little-about-me-light.svg" alt="A Little About Me"></picture></p>
+
 - **Prev SWE Intern @ Quantified Health** – Third engineer at a seed-stage health tech startup. Owned and built full-stack and AI systems for telemedicine clinics, from design to production, including a fine-tuned Gemini agent that handles prescription refills.
 - **Prev SWE Intern @ Nvestiv** – Worked on Iris, the multi-agent AI layer of an investment platform. Owned the retrieval the agents relied on, the Elixir execution layer, and the request paths that kept it fast.
 - **Prev SWE Intern @ North P&amp;D** – Shipped client systems end to end for a consultancy, from scoping to deployment, including a full marketplace platform and a custom LMS.
