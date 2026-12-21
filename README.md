@@ -20,7 +20,6 @@
 </p>
 
 <a href="https://akishai.com"><img src="https://raw.githubusercontent.com/Akishai18/Akishai18/banner/banner.jpg" alt="The valley at akishai.com as it looks right now: a fire lookout above a forest, the sky following the time of day in Toronto" width="100%"></a>
-<p align="center"><sub>The valley at <a href="https://akishai.com">akishai.com</a>, as it looks right now. The sky follows the clock in Toronto; this picture is retaken every hour.</sub></p>
 
 <!-- tech -->
 <p>
