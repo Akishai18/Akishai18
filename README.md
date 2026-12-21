@@ -35,9 +35,6 @@ I started out competing in finance, all the way to a world title, but tech was a
 - [**Squawk**](https://www.squawk.fit): an AI copilot for air traffic control that catches wrong readbacks on the radio. Won Hack the North 2026
 - [**Apollo**](https://github.com/Akishai18/Apollo): plain-English trading ideas into validated strategies, with walk-forward testing over 10M+ point-in-time records
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-milestones-dark.svg"><img src="assets/k-milestones-light.svg" alt="Milestones"></picture>
-- International Champion in Financial Consulting (DECA, 2025) &nbsp;·&nbsp; IMC Prosperity global finalist, top 7% of 22,000+ &nbsp;·&nbsp; Schulich Leader
-
 <!-- tech -->
 <p>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-languages-dark.svg"><img src="assets/k-languages-light.svg" alt="Languages"></picture><br>

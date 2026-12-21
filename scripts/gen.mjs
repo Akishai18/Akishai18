@@ -84,7 +84,7 @@ export const TECH = [
   ['Systems & Tools', [['Linux', 'linux'], ['Git', 'git'], ['Docker', 'docker'], ['GCP', 'googlecloud'], ['Databricks', 'databricks'], ['PySpark', 'apachespark'], ['Delta Lake'], ['Redis', 'redis'], ['CI/CD', 'githubactions'], ['PostgreSQL', 'postgresql'], ['Claude Code', 'claude']]],
 ];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-export const KICKERS = ['About', 'Experience', 'Projects', 'Milestones'];
+export const KICKERS = ['About', 'Experience', 'Projects'];
 const slug = (s) => s.replace(/\+/g, 'p').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /* a brand colour that would vanish into the page ground falls back to the ink */
 const lum = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
