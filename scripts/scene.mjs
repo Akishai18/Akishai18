@@ -68,7 +68,7 @@ const streaks = [[120, 470, 260], [560, 488, 180], [1180, 478, 300], [1420, 462,
 const day = H >= 6.2 && H < 19.2;
 const q = day ? (H - 6.2) / 13 : (((H + 24 - 19.2) % 24) / 11);
 const ox = 200 + q * (W - 400), oy = 530 - 250 * Math.pow(Math.sin(Math.PI * q), .6);
-const orbR = day ? 46 : 54, glow = day ? sstep(.1, .3, Math.sin(Math.PI * q)) * .8 + .2 : .55;
+const low = 1 - Math.pow(Math.sin(Math.PI * q), .6), orbR = day ? 44 + 22 * low : 54, glow = day ? .35 + .65 * low : .55;
 const phase = (() => { const d = (Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5; return (d / 29.530588853) % 1; })();
 const moonMask = `<mask id="mm"><rect x="${fx(ox - 70)}" y="${fx(oy - 70)}" width="140" height="140" fill="#fff"/><circle cx="${fx(ox - orbR * 2.2 * (phase < .5 ? -(1 - 2 * phase) : (2 * phase - 1)))}" cy="${fx(oy)}" r="${fx(orbR * 1.02)}" fill="#000"/></mask>`;
 const night = 1 - sstep(6.4, 7.6, H) + sstep(18.2, 19.6, H);
@@ -84,13 +84,13 @@ const nearR = ridge({ base: 650, amp: 14, freq: .016, seed: 41, peaks: [[1500, 3
 const px = 1060, py = far.at(px) - 2, litSide = ox < px ? -1 : 1;
 function facets() { let s = ''; const D = [0, 40, 95, 160, 250]; for (const dir of [1, -1]) { const litf = dir === litSide; for (let i = 0; i < D.length - 1; i++) { const a = px + dir * D[i], b = px + dir * D[i + 1], ya = far.at(a) + (i ? 0 : -2), yb = far.at(b); const tone = litf ? lift(P.r1, [.42, .3, .22, .18][i]) : mix(P.r1, P.r2, [.55, .4, .28, .16][i]); s += `<path d="M${fx(px)} ${fx(py)} L${fx(a)} ${fx(ya)} L${fx(b)} ${fx(yb)} L${fx(b)} ${fx(yb + 90)} L${fx(a)} ${fx(ya + 90)} Z" fill="${tone}"/>`; } } const cap = `<path d="M${fx(px - 30)} ${fx(far.at(px - 30) + 2)} L${fx(px - 12)} ${fx(far.at(px - 12))} L${fx(px)} ${fx(py)} L${fx(px + 14)} ${fx(far.at(px + 14))} L${fx(px + 34)} ${fx(far.at(px + 34) + 2)} L${fx(px + 22)} ${fx(far.at(px + 22) + 26)} L${fx(px + 4)} ${fx(py + 18)} L${fx(px - 10)} ${fx(py + 32)} L${fx(px - 24)} ${fx(far.at(px - 24) + 20)} Z" fill="${lift(P.r1, .6)}"/>`; return `<g clip-path="url(#farClip)">${s}${cap}</g>`; }
 /* the lookout: four legs with cross braces, a deck, the cab with its lit windows, a roof; a wire runs down to a pole */
-const lookout = `<g transform="translate(${fx(px)} ${fx(py)})" fill="${P.r5}" stroke="${P.r5}">
-  <path d="M-9 0 L-6 -30 L6 -30 L9 0 Z" fill="none" stroke-width="1.6"/><path d="M-8 -8 L7 -22 M8 -8 L-7 -22 M-7.5 -15 L7.5 -15" stroke-width="1" fill="none"/>
-  <rect x="-12" y="-33" width="24" height="3" stroke="none"/><path d="M-12 -33 L-12 -38 M12 -33 L12 -38 M-12 -36 L12 -36" stroke-width="1" fill="none"/>
-  <rect x="-9" y="-50" width="18" height="17" stroke="none"/><rect x="-7" y="-47" width="14" height="7" fill="${LAMP}" stroke="none"/><rect x="-1" y="-47" width="1.6" height="7" stroke="none"/><rect x="-7" y="-43.4" width="14" height="1" stroke="none"/>
-  <path d="M-13 -50 L13 -50 L0 -57 Z" stroke="none"/></g>
-  <path d="M${fx(px + 12)} ${fx(py - 34)} Q ${fx(px + 70)} ${fx(py + 30)} ${fx(px + 120)} ${fx(far.at(px + 120) - 14)}" fill="none" stroke="${P.r5}" stroke-width="1.1"/><path d="M${fx(px + 120)} ${fx(far.at(px + 120) - 14)} V${fx(far.at(px + 120) + 2)}" stroke="${P.r5}" stroke-width="2"/>`;
-const lampGlow = `<circle cx="${fx(px)}" cy="${fx(py - 44)}" r="44" fill="url(#lg)" opacity="${fx(.25 + .75 * night)}"><animate attributeName="opacity" values="${fx(.25 + .75 * night)};${fx(.2 + .6 * night)};${fx(.25 + .75 * night)}" dur="5s" repeatCount="indefinite"/></circle>`;
+const lookout = `<g transform="translate(${fx(px)} ${fx(py)}) scale(1.35)" fill="${P.r5}" stroke="${P.r5}">
+  <path d="M-10 0 L-6.5 -32 L6.5 -32 L10 0 Z" fill="none" stroke-width="1.6"/><path d="M-9 -6 L8 -18 M9 -6 L-8 -18 M-8 -18 L7 -28 M8 -18 L-7 -28 M-8.4 -12 L8.4 -12 M-7.2 -23 L7.2 -23" stroke-width=".9" fill="none"/>
+  <rect x="-13" y="-35" width="26" height="3" stroke="none"/><path d="M-13 -35 L-13 -41 M-7 -35 L-7 -40 M7 -35 L7 -40 M13 -35 L13 -41 M-13 -39 L13 -39" stroke-width="1" fill="none"/>
+  <rect x="-9.5" y="-52" width="19" height="17" stroke="none"/><rect x="-7.5" y="-49" width="15" height="7.5" fill="${LAMP}" stroke="none"/><rect x="-1" y="-49" width="1.6" height="7.5" stroke="none"/><rect x="-7.5" y="-45.2" width="15" height="1" stroke="none"/>
+  <path d="M-14 -52 L14 -52 L0 -59 Z" stroke="none"/><path d="M0 -59 V-67" stroke-width="1.2"/><path d="M0 -67 L5 -65 L0 -63 Z" fill="${P.r5}" stroke="none"/></g>
+  <path d="M${fx(px + 16)} ${fx(py - 46)} Q ${fx(px + 80)} ${fx(py + 30)} ${fx(px + 130)} ${fx(far.at(px + 130) - 16)}" fill="none" stroke="${P.r5}" stroke-width="1.1"/><path d="M${fx(px + 130)} ${fx(far.at(px + 130) - 16)} V${fx(far.at(px + 130) + 2)}" stroke="${P.r5}" stroke-width="2"/>`;
+const lampGlow = `<circle cx="${fx(px)}" cy="${fx(py - 60)}" r="54" fill="url(#lg)" opacity="${fx(.25 + .75 * night)}"><animate attributeName="opacity" values="${fx(.25 + .75 * night)};${fx(.2 + .6 * night)};${fx(.25 + .75 * night)}" dur="5s" repeatCount="indefinite"/></circle>`;
 /* the river: a broad bend through the gap toward the viewer, lighter banks and a bright thread down its middle */
 const river = `M790 ${fx(lowR.at(790) + 4)} C 760 600, 905 615, 850 648 S 745 688, 790 ${B} L 935 ${B} C 905 680, 975 650, 920 628 S 850 585, 900 ${fx(lowR.at(900) + 4)} Z`;
 const riverBank = `M770 ${fx(lowR.at(770) + 2)} C 735 605, 915 620, 850 655 S 725 690, 770 ${B} L 955 ${B} C 920 680, 995 652, 930 626 S 835 580, 920 ${fx(lowR.at(920) + 2)} Z`;
@@ -102,6 +102,8 @@ const bluffShade = `M-40 ${B} L-40 478 L140 468 L320 452 L470 446 L482 490 L462 
 const brow = (x) => 430 - (x + 40) * .2; /* the top edge, for what stands on it */
 let strata = ''; for (const dy of [34, 62, 98, 140, 190]) strata += `<path d="M-40 ${fx(446 + dy)} L120 ${fx(428 + dy)} L260 ${fx(404 + dy)} L380 ${fx(384 + dy)} L470 ${fx(372 + dy)} L${fx(508 - dy * .15)} ${fx(370 + dy)}" fill="none" stroke="${P.ground}" stroke-opacity=".35" stroke-width="1.2"/>`;
 let fence = ''; { const posts = []; for (let x = 20; x < 500; x += 58) posts.push([x, brow(x)]); fence += `<path d="${posts.map(([x, y], i) => (i ? 'Q' + fx((x + posts[i - 1][0]) / 2) + ' ' + fx((y + posts[i - 1][1]) / 2 - 11) + ' ' : 'M') + fx(x) + ' ' + fx(y - 15)).join(' ')}" fill="none" stroke="${P.ground}" stroke-width="1.2"/>`; for (const [x, y] of posts) fence += `<path d="M${fx(x)} ${fx(y + 2)} V${fx(y - 17)}" stroke="${P.ground}" stroke-width="2.4"/>`; }
+const cracks = `<path d="M300 452 L292 500 L300 540 L288 590 M150 468 L158 520 L146 560 L154 610 M440 440 L430 480 L442 520" fill="none" stroke="${P.ground}" stroke-opacity=".5" stroke-width="1.2" stroke-linejoin="round"/>`;
+const trail = `<path d="M-40 452 Q 120 440 250 418 T 480 352" fill="none" stroke="${mix(P.r4, P.horizon, .3)}" stroke-opacity=".35" stroke-width="2.5" stroke-dasharray="9 7"/>`;
 const outcrop = `M${W + 40} ${B} L${W + 40} 430 L1480 445 L1400 470 L1330 500 L1290 540 L1270 600 L1250 ${B} Z`;
 const wire = `<path d="M1300 505 Q 1360 560 1420 520 T 1540 500" fill="none" stroke="${P.ground}" stroke-width="1.4"/><path d="M1300 505 L1300 470 M1420 520 L1420 486 M1540 500 L1540 462" stroke="${P.ground}" stroke-width="2.4"/>`;
 /* stars in three twinkling groups, up with the dark; birds by day */
@@ -117,6 +119,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HT}"
   <radialGradient id="hg" cx="${fx(ox / W)}" cy="1" r=".7"><stop offset="0" stop-color="${P.horizon}" stop-opacity="${fx(.5 * glow)}"/><stop offset="1" stop-color="${P.horizon}" stop-opacity="0"/></radialGradient>
   <radialGradient id="lg"><stop offset="0" stop-color="${LAMP}" stop-opacity=".5"/><stop offset="1" stop-color="${LAMP}" stop-opacity="0"/></radialGradient>
   <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.horizon}" stop-opacity="0"/><stop offset="1" stop-color="${P.horizon}" stop-opacity="1"/></linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(P.lake, P.horizon, .55)}"/><stop offset="1" stop-color="${P.lake}"/></linearGradient>
   <linearGradient id="thread" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.orb}" stop-opacity=".9"/><stop offset="1" stop-color="${P.orb}" stop-opacity=".15"/></linearGradient>
   <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
   <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .14 0"/></filter>
@@ -130,19 +133,19 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HT}"
 <circle cx="${fx(ox)}" cy="${fx(oy)}" r="${orbR}" fill="${P.orb}" ${day ? '' : 'mask="url(#mm)"'}/>
 ${birds}
 <path d="${back.d}" fill="${lift(P.r1, .5)}"/>${streaks}
-${cloud(230, 420, 95, 3, 1.3, 110)}${cloud(1360, 400, 110, 5, 1.25, 130)}${cloud(700, 445, 70, 7, 1.5, 95)}${cloud(1010, 455, 58, 9, 1.1, 120)}
+${cloud(230, 420, 95, 3, 1.3, 110)}${cloud(1500, 452, 96, 5, 1.25, 130)}${cloud(700, 455, 66, 7, 1.5, 95)}${cloud(1010, 462, 52, 9, 1.1, 120)}
 <path d="${far.d}" fill="${lift(P.r1, .18)}"/>${facets()}${lampGlow}${lookout}
 <rect x="0" y="390" width="${W}" height="130" fill="url(#fog)" opacity="${fx(P.fog * .9)}"/>
 <path d="${midR.d}" fill="${lift(P.r2, .08)}"/>
 ${treesOn(midR.at, 51, 0, W, 22, 9, 16, mix(P.r2, P.r3, .6), { skip: (x) => x > 760 && x < 950 })}
 <rect x="0" y="470" width="${W}" height="110" fill="url(#fog)" opacity="${fx(P.fog * .7)}"/>
 <path d="${lowR.d}" fill="${P.r3}"/>
-<path d="${riverBank}" fill="${mix(P.r3, P.lake, .35)}"/><path d="${river}" fill="${P.lake}" opacity=".9"/><path d="${riverThread}" fill="none" stroke="url(#thread)" stroke-width="5" stroke-linecap="round"/>
+<path d="${riverBank}" fill="${mix(P.r3, P.lake, .35)}"/><path d="${river}" fill="url(#water)" opacity=".92"/><path d="${riverThread}" fill="none" stroke="url(#thread)" stroke-width="5" stroke-linecap="round"/>
 ${treesOn(lowR.at, 53, 0, W, 18, 14, 28, mix(P.r3, P.r4, .6), { skip: (x) => x > 755 && x < 960 })}
 <rect x="0" y="540" width="${W}" height="110" fill="url(#fog)" opacity="${fx(P.fog * .5)}"/>
 <path d="${nearR.d}" fill="${P.r4}"/>
 ${treesOn(nearR.at, 57, 380, 1300, 26, 26, 50, mix(P.r4, P.r5, .7), { skip: (x) => x > 740 && x < 980, kind: 'spruce', w: .5 })}
-<path d="${bluff}" fill="${P.r5}"/><path d="${bluffTop}" fill="${mix(P.r5, P.r4, .45)}"/><path d="${bluffShade}" fill="${P.ground}" opacity=".6"/>${strata}<path d="M-40 430 L60 418 L150 404 L240 386 L330 362 L410 340 L470 322 L510 318 L522 338" fill="none" stroke="${mix(P.r4, P.horizon, .25)}" stroke-opacity=".5" stroke-width="2"/>${fence}
+<path d="${bluff}" fill="${P.r5}"/><path d="${bluffTop}" fill="${mix(P.r5, P.r4, .45)}"/><path d="${bluffShade}" fill="${P.ground}" opacity=".6"/>${strata}${cracks}${trail}<path d="M-40 430 L60 418 L150 404 L240 386 L330 362 L410 340 L470 322 L510 318 L522 338" fill="none" stroke="${mix(P.r4, P.horizon, .25)}" stroke-opacity=".5" stroke-width="2"/>${fence}
 ${treesOn(brow, 61, -20, 470, 28, 30, 64, P.ground, { kind: 'spruce', w: .52 })}
 <path d="${outcrop}" fill="${P.r5}"/><path d="M${W + 40} 430 L1480 445 L1400 470 L1330 500 L1290 540 L1310 548 L1350 516 L1416 490 L1490 466 L${W + 40} 452 Z" fill="${mix(P.r5, P.r4, .45)}"/><path d="M1300 575 L1340 545 L1420 520 L1500 500 L${W + 40} 490 M1285 615 L1330 585 L1410 560 L1500 540 L${W + 40} 530" fill="none" stroke="${P.ground}" stroke-opacity=".35" stroke-width="1.2"/>${wire}
 ${treesOn((x) => 432 + (W - x) * .03, 63, 1470, W + 20, 36, 44, 90, P.ground, { kind: 'spruce', w: .5 })}
