@@ -20,29 +20,23 @@
 
 <a href="https://akishai.com"><img src="https://raw.githubusercontent.com/Akishai18/Akishai18/banner/banner.svg" alt="A valley drawn in the colours of akishai.com at this hour in Toronto: a fire lookout on a far peak, ridges, a river, the sun or moon low in the sky" width="100%"></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-now-dark.svg"><img src="assets/k-now-light.svg" alt="Now"></picture>
-- Incoming **Machine Learning / AI Engineer Intern @ AMD**, Winter 2027: AI infrastructure and reasoning systems for agentic developer tooling
-- **Software Engineering @ University of Waterloo**, class of 2030
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-about-dark.svg"><img src="assets/k-about-light.svg" alt="About"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-building-dark.svg"><img src="assets/k-building-light.svg" alt="Building"></picture>
-- [**SignalM**](https://signalm.ca): market regime forecasting, live with 50+ users. 86% out-of-sample accuracy on regime transitions across 500+ equities, hot paths rewritten in C++
-- [**Apollo**](https://github.com/Akishai18/Apollo): turns a trading idea written in plain English into a validated strategy, with walk-forward testing and lookahead-bias prevention over 10M+ point-in-time records
+I started out competing in finance, all the way to a world title, but tech was always the pull, and hackathons are where it clicked. Since then I've worked at three startups, built my own products, published research and kept competing globally. I'm drawn to the places where AI systems, quantitative finance and performance engineering meet, and right now to where LLMs add edge in trading.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-previously-dark.svg"><img src="assets/k-previously-light.svg" alt="Previously"></picture>
-- **Quantified Health**, SWE Intern: third engineer at a seed-stage healthtech. Fine-tuned a Gemini agent that dispenses prescription refills at 90%+ accuracy, migrated 8,000+ patient records between EMRs
-- **Nvestiv**, SWE Intern: semantic search over 20,000+ investor profiles for the Iris agents, exposed as an MCP tool; cut request latency 40%
-- **North P&amp;D**, SWE Intern: a Laravel marketplace for 5,000+ users with Stripe as the source of truth, and a Moodle LMS tuned 40% faster
-- **Shoichet Lab, University of Toronto**, ML Research Assistant: models that predict drug release from hydrogel formulations
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-experience-dark.svg"><img src="assets/k-experience-light.svg" alt="Experience"></picture>
+- **Quantified Health**: fine-tuned a Gemini agent that dispenses prescription refills at 90%+ accuracy, as the third engineer at a seed-stage healthtech
+- **Nvestiv**: built semantic search over 20,000+ investor profiles for a multi-agent investment platform, and cut request latency 40%
+- **North P&amp;D**: shipped a marketplace for 5,000+ users and a custom LMS, end to end, for a small consultancy's clients
+- **Shoichet Lab, U of T**: machine learning that predicts drug release from hydrogel formulations
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-projects-dark.svg"><img src="assets/k-projects-light.svg" alt="Projects"></picture>
+- [**SignalM**](https://signalm.ca), building now: market regime forecasting, live with 50+ users, 86% out-of-sample accuracy across 500+ equities
+- [**Squawk**](https://www.squawk.fit): an AI copilot for air traffic control that catches wrong readbacks on the radio. Won Hack the North 2026
+- [**Apollo**](https://github.com/Akishai18/Apollo): plain-English trading ideas into validated strategies, with walk-forward testing over 10M+ point-in-time records
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-milestones-dark.svg"><img src="assets/k-milestones-light.svg" alt="Milestones"></picture>
-- Won **Hack the North 2026** with [Squawk](https://www.squawk.fit), an AI copilot for air traffic control
-- **IMC Prosperity** global finalist, top 7% of 22,000+ teams, with strategies backtested in Apollo
-- **International Champion**, DECA Financial Consulting 2025, runner-up the year before
-- **Schulich Leader** Scholarship recipient
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-beyond-the-code-dark.svg"><img src="assets/k-beyond-the-code-light.svg" alt="Beyond the code"></picture>
-- Board member at Career Chats, Head of Finance at JAMHacks, founder of Nodaro
-- Exploring where LLMs add edge in trading
+- International Champion in Financial Consulting (DECA, 2025) &nbsp;·&nbsp; IMC Prosperity global finalist, top 7% of 22,000+ &nbsp;·&nbsp; Schulich Leader
 
 <!-- tech -->
 <p>
