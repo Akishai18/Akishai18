@@ -12,6 +12,8 @@ if (!res.ok) { console.error('markdown api', res.status, await res.text()); proc
 let html = await res.text();
 /* GitHub's renderer leaves relative asset paths alone; point them at the working copy. Through `/raw/` links use the branch. */
 html = html.replace(/(src|srcset)="(?:\.\/)?assets\//g, `$1="file://${ROOT}/assets/`);
+/* the live banner lives on the `banner` branch; preview the local shot when there is one */
+if (fs.existsSync(path.join(OUT, 'banner.jpg'))) html = html.replace(/https:\/\/raw\.githubusercontent\.com\/Akishai18\/Akishai18\/banner\/banner\.jpg/g, `file://${OUT}/banner.jpg`);
 fs.writeFileSync(path.join(OUT, 'readme.html'), html);
 
 const width = +(process.env.W || 896);

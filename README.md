@@ -19,7 +19,8 @@
   <a href="https://x.com/Akishai_S"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-x-dark.svg"><img src="assets/btn-x-light.svg" alt="X"></picture></a>
 </p>
 
-![image](https://github.com/user-attachments/assets/9f1f94ca-9735-48e5-8833-a31256653b2a)
+<a href="https://akishai.com"><img src="https://raw.githubusercontent.com/Akishai18/Akishai18/banner/banner.jpg" alt="The valley at akishai.com as it looks right now: a fire lookout above a forest, the sky following the time of day in Toronto" width="100%"></a>
+<p align="center"><sub>The valley at <a href="https://akishai.com">akishai.com</a>, as it looks right now. The sky follows the clock in Toronto; this picture is retaken every hour.</sub></p>
 
 ## 🚀 Technologies & Tools
 
