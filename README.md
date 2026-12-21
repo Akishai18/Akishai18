@@ -26,7 +26,7 @@ I'm an engineer and builder on a mission to push the boundaries of what's possib
 - **Prev SWE Intern @ Nvestiv** – Worked on Iris, the multi-agent AI layer of an investment platform. Owned the retrieval the agents relied on, the Elixir execution layer, and the request paths that kept it fast.
 - **Prev SWE Intern @ North P&amp;D** – Shipped client systems end to end for a consultancy, from scoping to deployment, including a full marketplace platform and a custom LMS.
 - **ML Research Assistant @ Shoichet Lab, U of T** – Worked alongside an MIT postdoc on machine learning for drug delivery, building models that screen hydrogel formulations and validating them with controlled release studies.
-- **Building [SignalM](https://signalm.ca)** – A live platform that forecasts market regime shifts with unsupervised ML and lets users rebalance against them.
+- **Building [SignalM](https://signalm.ca)** – A live platform that forecasts market regime shifts with unsupervised ML and lets users rebalance holdings against them.
 - **Won Hack the North 2026 with [Squawk](https://www.squawk.fit)** – An AI copilot for air traffic control that catches wrong readbacks on the radio and verifies them on radar.
 - **Building [Apollo](https://github.com/Akishai18/Apollo)** – Turns a plain-English trading idea into a validated strategy, without the shortcuts that flatter most backtests.
 
