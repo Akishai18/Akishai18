@@ -22,7 +22,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-about-dark.svg"><img src="assets/k-about-light.svg" alt="About"></picture>
 
-I started out competing in finance, all the way to a world title, but tech was always the pull, and hackathons are where it clicked. Since then I've worked at three startups, built my own products, published research and kept competing globally. I'm drawn to the places where AI systems, quantitative finance and performance engineering meet, and right now to where LLMs add edge in trading.
+I build software where being right matters: AI systems that have to hold up in production, trading research that has to survive out of sample, and the performance work underneath that keeps both fast. Most of what I ship sits where AI engineering meets quantitative finance, and I care as much about the evaluation harness and the hot path as about the idea itself.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-experience-dark.svg"><img src="assets/k-experience-light.svg" alt="Experience"></picture>
 - **Quantified Health**: fine-tuned a Gemini agent that dispenses prescription refills at 90%+ accuracy, as the third engineer at a seed-stage healthtech
