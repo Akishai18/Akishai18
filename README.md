@@ -22,9 +22,9 @@
 
 I'm an engineer and builder on a mission to push the boundaries of what's possible through technology. Across the years I've worked at three startups, built my own products, published research, started a hardware community and kept competing globally. Most of my work sits at the intersection of AI, machine learning and quantitative finance, and that's where I intend to continue building.
 
-- **SWE Intern @ Quantified Health** – Third engineer at a seed-stage health tech startup. Owned its AI systems from design to production, including a fine-tuned Gemini agent that handles prescription refills.
-- **SWE Intern @ Nvestiv** – Worked on Iris, the multi-agent AI layer of an investment platform. Owned the retrieval the agents relied on, the Elixir execution layer, and the request paths that kept it fast.
-- **SWE Intern @ North P&amp;D** – Shipped client systems end to end for a consultancy, from scoping to deployment, including a full marketplace platform and a custom LMS.
+- **Prev SWE Intern @ Quantified Health** – Third engineer at a seed-stage health tech startup. Owned its AI systems from design to production, including a fine-tuned Gemini agent that handles prescription refills.
+- **Prev SWE Intern @ Nvestiv** – Worked on Iris, the multi-agent AI layer of an investment platform. Owned the retrieval the agents relied on, the Elixir execution layer, and the request paths that kept it fast.
+- **Prev SWE Intern @ North P&amp;D** – Shipped client systems end to end for a consultancy, from scoping to deployment, including a full marketplace platform and a custom LMS.
 - **ML Research Assistant @ Shoichet Lab, U of T** – Built models on the lab's experimental data to decide which hydrogel drug-delivery formulations were worth testing, and ran the release studies myself.
 - **Building [SignalM](https://signalm.ca)** – A live platform that forecasts market regime shifts with unsupervised ML and lets users rebalance against them.
 - **Won Hack the North 2026 with [Squawk](https://www.squawk.fit)** – An AI copilot for air traffic control that catches wrong readbacks on the radio and verifies them on radar.
