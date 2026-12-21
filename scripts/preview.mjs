@@ -7,13 +7,14 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..'), OUT = path.join(ROOT, '.preview');
 fs.mkdirSync(OUT, { recursive: true });
 const md = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+const { execFileSync } = await import('node:child_process'); execFileSync('node', [path.join(ROOT, 'scripts/scene.mjs'), path.join(OUT, 'banner.svg')]);
 const res = await fetch('https://api.github.com/markdown', { method: 'POST', headers: { accept: 'application/vnd.github+json', 'content-type': 'application/json' }, body: JSON.stringify({ text: md, mode: 'gfm', context: 'Akishai18/Akishai18' }) });
 if (!res.ok) { console.error('markdown api', res.status, await res.text()); process.exit(1); }
 let html = await res.text();
 /* GitHub's renderer leaves relative asset paths alone; point them at the working copy. Through `/raw/` links use the branch. */
 html = html.replace(/(src|srcset)="(?:\.\/)?assets\//g, `$1="file://${ROOT}/assets/`);
 /* the live banner lives on the `banner` branch; preview the local shot when there is one */
-if (fs.existsSync(path.join(OUT, 'banner.jpg'))) html = html.replace(/https:\/\/raw\.githubusercontent\.com\/Akishai18\/Akishai18\/banner\/banner\.jpg/g, `file://${OUT}/banner.jpg`);
+html = html.replace(/https:\/\/raw\.githubusercontent\.com\/Akishai18\/Akishai18\/banner\/banner\.svg/g, `file://${OUT}/banner.svg`);
 fs.writeFileSync(path.join(OUT, 'readme.html'), html);
 
 const width = +(process.env.W || 896);

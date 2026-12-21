@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "gen": "node scripts/gen.mjs",
-    "banner": "node scripts/banner.mjs",
+    "banner": "node scripts/scene.mjs",
     "preview": "node scripts/preview.mjs"
   },
   "devDependencies": {

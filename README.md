@@ -19,7 +19,7 @@
   <a href="https://x.com/Akishai_S"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-x-dark.svg"><img src="assets/btn-x-light.svg" alt="X"></picture></a>
 </p>
 
-<a href="https://akishai.com"><img src="https://raw.githubusercontent.com/Akishai18/Akishai18/banner/banner.jpg" alt="The valley at akishai.com as it looks right now: a fire lookout above a forest, the sky following the time of day in Toronto" width="100%"></a>
+<a href="https://akishai.com"><img src="https://raw.githubusercontent.com/Akishai18/Akishai18/banner/banner.svg" alt="A valley drawn in the colours of akishai.com at this hour in Toronto: a fire lookout on a far peak, ridges, a river, the sun or moon low in the sky" width="100%"></a>
 
 <!-- tech -->
 <p>
