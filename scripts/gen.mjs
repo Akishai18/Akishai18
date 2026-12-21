@@ -59,7 +59,7 @@ const ICONS = {
 export const BUTTONS = [
   { id: 'linkedin', label: 'LinkedIn', icon: 'linkedin', href: 'https://linkedin.com/in/akishai' },
   { id: 'resume', label: 'Résumé', icon: 'resume', href: 'https://akishai.com/resume.pdf' },
-  { id: 'site', label: 'akishai.com', icon: 'site', href: 'https://akishai.com', lit: true },
+  { id: 'site', label: 'akishai.com', href: 'https://akishai.com', lit: true },
   { id: 'email', label: 'Email', icon: 'mail', href: 'mailto:akishais18@gmail.com' },
   { id: 'x', label: '', icon: 'x', href: 'https://x.com/Akishai_S' },
 ];
@@ -67,12 +67,12 @@ export const BUTTONS = [
 function button(theme, b) {
   const T = THEMES[theme], H = 32, padL = 13, padR = 15, ic = 15, gap = 8, fs = 13;
   const ink = b.lit ? ON_LAMP : T.ink, lbl = text(F.sign, b.label, 0, 0, fs, .02), disc = !b.label;
-  const W = disc ? H : r2(padL + ic + gap + lbl.w + padR), tx = padL + ic + gap, ty = H / 2 + fs * .34, ix = disc ? (H - ic) / 2 : padL;
-  const I = ICONS[b.icon], k = ic / I.vb;
+  const I = b.icon ? ICONS[b.icon] : null, k = I ? ic / I.vb : 1, padL2 = I ? padL : padR;
+  const W = disc ? H : r2(padL2 + (I ? ic + gap : 0) + lbl.w + padR), tx = padL2 + (I ? ic + gap : 0), ty = H / 2 + fs * .34, ix = disc ? (H - ic) / 2 : padL;
   const shell = b.lit ? `<rect width="${W}" height="${H}" rx="${H / 2}" fill="${LAMP}"/>`
     : `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${H / 2 - .5}" fill="${T.ink}" fill-opacity=".07" stroke="${T.ink}" stroke-opacity=".42"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${b.label || b.id}">
-  ${shell}<g transform="translate(${ix} ${(H - ic) / 2}) scale(${r2(k)})">${I.body(ink, LAMP)}</g>
+  ${shell}${I ? `<g transform="translate(${ix} ${(H - ic) / 2}) scale(${r2(k)})">${I.body(ink, LAMP)}</g>` : ''}
   ${disc ? '' : `<path transform="translate(${tx} ${r2(ty)})" d="${lbl.d}" fill="${ink}"/>`}</svg>`;
 }
 
@@ -84,6 +84,7 @@ export const TECH = [
   ['Systems & Tools', [['Linux', 'linux'], ['Git', 'git'], ['Docker', 'docker'], ['GCP', 'googlecloud'], ['Databricks', 'databricks'], ['PySpark', 'apachespark'], ['Delta Lake'], ['Redis', 'redis'], ['CI/CD', 'githubactions'], ['PostgreSQL', 'postgresql'], ['Claude Code', 'claude']]],
 ];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+export const KICKERS = ['Now', 'Building', 'Previously', 'Milestones', 'Beyond the code'];
 const slug = (s) => s.replace(/\+/g, 'p').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /* a brand colour that would vanish into the page ground falls back to the ink */
 const lum = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
@@ -112,6 +113,7 @@ function kicker(theme, label) {
 for (const theme of Object.keys(THEMES)) {
   write(`hero-${theme}.svg`, hero(theme));
   for (const b of BUTTONS) write(`btn-${b.id}-${theme}.svg`, button(theme, b));
+  for (const k of KICKERS) write(`k-${slug(k)}-${theme}.svg`, kicker(theme, k));
   for (const [row, items] of TECH) { write(`k-${slug(row)}-${theme}.svg`, kicker(theme, row)); for (const it of items) write(`t-${slug(it[0])}-${theme}.svg`, badge(theme, it)); }
 }
 const pic = (base, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${base}-dark.svg"><img src="assets/${base}-light.svg" alt="${esc(alt)}"></picture>`;
