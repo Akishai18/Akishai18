@@ -28,7 +28,7 @@ I'm an engineer and builder on a mission to push the boundaries of what's possib
 - **ML Research Assistant @ Shoichet Lab, U of T** – Worked alongside an MIT postdoc on machine learning for drug delivery, building models that screen hydrogel formulations and validating them with controlled release studies.
 - **Building [SignalM](https://signalm.ca)** – A live platform that forecasts market regime shifts with unsupervised ML and lets users rebalance holdings against them.
 - **Won Hack the North 2026 with [Squawk](https://www.squawk.fit)** – An AI copilot for air traffic control that catches wrong readbacks on the radio and verifies them on radar.
-- **Building [Apollo](https://github.com/Akishai18/Apollo)** – Turns a plain-English trading idea into a validated strategy, without the shortcuts that flatter most backtests.
+- **Building [Apollo](https://github.com/Akishai18/Apollo)** – Turns a natural-language trading idea into a validated strategy, with walk-forward testing and lookahead-bias prevention to reject overfit strategies.
 
 <!-- tech -->
 <p>
