@@ -101,6 +101,14 @@ function badge(theme, [label, icon]) {
   <path transform="translate(${tx} ${r2(ty)})" d="${lbl.d}" fill="${T.ink}"/></svg>`;
 }
 
+/* a section heading in the poster voice: League Gothic, with the hero's rule under it */
+function heading(theme, label) {
+  const T = THEMES[theme], fs = 30, lbl = text(F.poster, label.toUpperCase(), 0, 0, fs, .03), W = r2(lbl.w + 2), H = 42;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+  <path transform="translate(0 ${fs * .86})" d="${lbl.d}" fill="${T.ink}"/>
+  <rect x="0" y="${H - 3}" width="${W}" height="2" rx="1" fill="${T.rule}"/></svg>`;
+}
+export const HEADINGS = ['Technologies & Tools'];
 /* the row label: the site's kicker, small caps with a short orange tick */
 function kicker(theme, label) {
   const T = THEMES[theme], fs = 11, up = label.toUpperCase(), lbl = text(F.sign, up, 0, 0, fs, .14), H = 18, tick = 14, gap = 8;
@@ -114,6 +122,7 @@ for (const theme of Object.keys(THEMES)) {
   write(`hero-${theme}.svg`, hero(theme));
   for (const b of BUTTONS) write(`btn-${b.id}-${theme}.svg`, button(theme, b));
   for (const k of KICKERS) write(`k-${slug(k)}-${theme}.svg`, kicker(theme, k));
+  for (const h of HEADINGS) write(`h-${slug(h)}-${theme}.svg`, heading(theme, h));
   for (const [row, items] of TECH) { write(`k-${slug(row)}-${theme}.svg`, kicker(theme, row)); for (const it of items) write(`t-${slug(it[0])}-${theme}.svg`, badge(theme, it)); }
 }
 const pic = (base, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${base}-dark.svg"><img src="assets/${base}-light.svg" alt="${esc(alt)}"></picture>`;

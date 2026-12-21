@@ -30,6 +30,8 @@ I'm an engineer and builder on a mission to push the boundaries of what's possib
 - **Won Hack the North 2026 with [Squawk](https://www.squawk.fit)** – An AI copilot for air traffic control that catches wrong readbacks on the radio and verifies them on radar.
 - **Building [Apollo](https://github.com/Akishai18/Apollo)** – Turns a natural-language trading idea into a validated strategy, with walk-forward testing and lookahead-bias prevention to reject overfit strategies.
 
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-technologies-tools-dark.svg"><img src="assets/h-technologies-tools-light.svg" alt="Technologies &amp; Tools"></picture></p>
+
 <!-- tech -->
 <p>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-languages-dark.svg"><img src="assets/k-languages-light.svg" alt="Languages"></picture><br>
