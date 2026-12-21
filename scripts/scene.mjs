@@ -95,14 +95,25 @@ const lampGlow = `<circle cx="${fx(px)}" cy="${fx(py - 60)}" r="54" fill="url(#l
 const river = `M790 ${fx(lowR.at(790) + 4)} C 760 600, 905 615, 850 648 S 745 688, 790 ${B} L 935 ${B} C 905 680, 975 650, 920 628 S 850 585, 900 ${fx(lowR.at(900) + 4)} Z`;
 const riverBank = `M770 ${fx(lowR.at(770) + 2)} C 735 605, 915 620, 850 655 S 725 690, 770 ${B} L 955 ${B} C 920 680, 995 652, 930 626 S 835 580, 920 ${fx(lowR.at(920) + 2)} Z`;
 const riverThread = `M845 ${fx(lowR.at(845) + 6)} C 820 600, 930 620, 880 650 S 790 690, 840 ${B}`;
-/* the bluff: a rock mass leaning out over the valley, its top plane lit, strata on its face, a fence along its brow */
-const bluff = `M-40 ${B} L-40 430 L60 418 L150 404 L240 386 L330 362 L410 340 L470 322 L510 318 L522 338 L508 370 L512 410 L490 440 L482 490 L462 530 L456 580 L438 630 L420 ${B} Z`;
-const bluffTop = `M-40 430 L60 418 L150 404 L240 386 L330 362 L410 340 L470 322 L510 318 L522 338 L508 370 L470 372 L380 384 L260 404 L120 428 L-40 446 Z`;
-const bluffShade = `M-40 ${B} L-40 478 L140 468 L320 452 L470 446 L482 490 L462 530 L456 580 L438 630 L420 ${B} Z`;
-const brow = (x) => 430 - (x + 40) * .2; /* the top edge, for what stands on it */
-let strata = ''; for (const dy of [34, 62, 98, 140, 190]) strata += `<path d="M-40 ${fx(446 + dy)} L120 ${fx(428 + dy)} L260 ${fx(404 + dy)} L380 ${fx(384 + dy)} L470 ${fx(372 + dy)} L${fx(508 - dy * .15)} ${fx(370 + dy)}" fill="none" stroke="${P.ground}" stroke-opacity=".35" stroke-width="1.2"/>`;
+/* the bluff: a rock mass leaning out over the valley. Its brow is a line; its face is a jagged edge with ledges, a lit prow
+   plane, strata of uneven weight, cracks, scree at the foot, scrub along the top beside the fence */
+const brow = (x) => 430 - (x + 40) * .2;
+const browPts = [[-40, 430], [60, 418], [150, 404], [240, 386], [330, 362], [410, 340], [470, 322], [510, 318], [522, 338]];
+const faceR = rng(97), facePts = []; { const F = [[508, 370], [514, 408], [496, 436], [486, 470], [490, 500], [470, 528], [462, 560], [456, 590], [444, 626], [434, 660], [424, B]];
+  for (let i = 0; i < F.length - 1; i++) { const [x0, y0] = F[i], [x1, y1] = F[i + 1]; for (let k = 0; k < 4; k++) { const t = k / 4; facePts.push([x0 + (x1 - x0) * t + (k ? (faceR() - .5) * 9 : 0), y0 + (y1 - y0) * t]); } } facePts.push(F[F.length - 1]); }
+const pts = (A) => A.map(([x, y]) => `${fx(x)} ${fx(y)}`).join(' L');
+const bluff = `M-40 ${B} L${pts(browPts)} L${pts(facePts)} Z`;
+const bluffTop = `M${pts(browPts)} L508 370 L470 372 L380 384 L260 404 L120 428 L-40 446 Z`;
+const bluffShade = `M-40 ${B} L-40 478 L140 468 L320 452 L470 446 L${pts(facePts.slice(6))} Z`;
+/* the prow catches the light from the valley side */
+const prow = `M470 372 L508 370 L${pts(facePts.slice(0, 12))} L444 470 L452 420 Z`;
+/* ledges stepping down the face, each with a lit top */
+const ledges = [[476, 470, 18], [452, 560, 14], [436, 626, 16]].map(([x, y, w]) => `<path d="M${fx(x - 6)} ${fx(y)} L${fx(x + w)} ${fx(y - 4)} L${fx(x + w + 4)} ${fx(y + 3)} L${fx(x - 4)} ${fx(y + 9)} Z" fill="${mix(P.r5, P.r4, .5)}"/><path d="M${fx(x - 6)} ${fx(y)} L${fx(x + w)} ${fx(y - 4)} L${fx(x + w + 4)} ${fx(y + 3)}" fill="none" stroke="${mix(P.r4, P.horizon, .3)}" stroke-opacity=".5" stroke-width="1.5"/>`).join('');
+let strata = ''; { const r = rng(101); for (const [dy, wgt] of [[30, 1], [52, 1.8], [78, 1], [104, 2.4], [136, 1.2], [168, 1.8], [205, 1], [240, 1.4]]) { const o = .22 + r() * .25; strata += `<path d="M-40 ${fx(446 + dy)} Q 60 ${fx(440 + dy + (r() - .5) * 6)} 120 ${fx(428 + dy)} T 260 ${fx(404 + dy)} T 380 ${fx(384 + dy)} T ${fx(470 - dy * .1)} ${fx(372 + dy)}" fill="none" stroke="${P.ground}" stroke-opacity="${fx(o)}" stroke-width="${wgt}"/>`; } }
 let fence = ''; { const posts = []; for (let x = 20; x < 500; x += 58) posts.push([x, brow(x)]); fence += `<path d="${posts.map(([x, y], i) => (i ? 'Q' + fx((x + posts[i - 1][0]) / 2) + ' ' + fx((y + posts[i - 1][1]) / 2 - 11) + ' ' : 'M') + fx(x) + ' ' + fx(y - 15)).join(' ')}" fill="none" stroke="${P.ground}" stroke-width="1.2"/>`; for (const [x, y] of posts) fence += `<path d="M${fx(x)} ${fx(y + 2)} V${fx(y - 17)}" stroke="${P.ground}" stroke-width="2.4"/>`; }
-const cracks = `<path d="M300 452 L292 500 L300 540 L288 590 M150 468 L158 520 L146 560 L154 610 M440 440 L430 480 L442 520" fill="none" stroke="${P.ground}" stroke-opacity=".5" stroke-width="1.2" stroke-linejoin="round"/>`;
+const scrub = (() => { const r = rng(113); let d = ''; for (let x = -30; x < 500; x += 10 + r() * 26) { const rr = 3 + r() * 6, y = brow(x) + 2; d += `M${fx(x - rr)} ${fx(y)} A${fx(rr)} ${fx(rr * .7)} 0 0 1 ${fx(x + rr)} ${fx(y)} Z`; } return `<path d="${d}" fill="${mix(P.ground, P.r5, .4)}"/>`; })();
+const scree = (() => { const r = rng(127); let d = ''; for (let i = 0; i < 14; i++) { const x = 400 + r() * 110, y = 648 + r() * 26, w = 6 + r() * 16, h = 4 + r() * 9; d += `M${fx(x)} ${fx(y)} l${fx(w * .45)} ${fx(-h)} l${fx(w * .55)} ${fx(h * .4)} l${fx(-w * .15)} ${fx(h * .6)} Z`; } return `<path d="${d}" fill="${mix(P.r5, P.r4, .35)}"/>`; })();
+const cracks = `<path d="M300 452 L292 500 L300 540 L288 590 M150 468 L158 520 L146 560 L154 610 M400 448 L392 490 L402 530 L390 570 M60 470 L66 510 L58 540" fill="none" stroke="${P.ground}" stroke-opacity=".5" stroke-width="1.2" stroke-linejoin="round"/>`;
 const trail = `<path d="M-40 452 Q 120 440 250 418 T 480 352" fill="none" stroke="${mix(P.r4, P.horizon, .3)}" stroke-opacity=".35" stroke-width="2.5" stroke-dasharray="9 7"/>`;
 const outcrop = `M${W + 40} ${B} L${W + 40} 430 L1480 445 L1400 470 L1330 500 L1290 540 L1270 600 L1250 ${B} Z`;
 const wire = `<path d="M1300 505 Q 1360 560 1420 520 T 1540 500" fill="none" stroke="${P.ground}" stroke-width="1.4"/><path d="M1300 505 L1300 470 M1420 520 L1420 486 M1540 500 L1540 462" stroke="${P.ground}" stroke-width="2.4"/>`;
@@ -145,8 +156,8 @@ ${treesOn(lowR.at, 53, 0, W, 18, 14, 28, mix(P.r3, P.r4, .6), { skip: (x) => x >
 <rect x="0" y="540" width="${W}" height="110" fill="url(#fog)" opacity="${fx(P.fog * .5)}"/>
 <path d="${nearR.d}" fill="${P.r4}"/>
 ${treesOn(nearR.at, 57, 380, 1300, 26, 26, 50, mix(P.r4, P.r5, .7), { skip: (x) => x > 740 && x < 980, kind: 'spruce', w: .5 })}
-<path d="${bluff}" fill="${P.r5}"/><path d="${bluffTop}" fill="${mix(P.r5, P.r4, .45)}"/><path d="${bluffShade}" fill="${P.ground}" opacity=".6"/>${strata}${cracks}${trail}<path d="M-40 430 L60 418 L150 404 L240 386 L330 362 L410 340 L470 322 L510 318 L522 338" fill="none" stroke="${mix(P.r4, P.horizon, .25)}" stroke-opacity=".5" stroke-width="2"/>${fence}
-${treesOn(brow, 61, -20, 470, 28, 30, 64, P.ground, { kind: 'spruce', w: .52 })}
+<path d="${bluff}" fill="${P.r5}"/><path d="${prow}" fill="${mix(P.r5, P.r4, .3)}"/><path d="${bluffTop}" fill="${mix(P.r5, P.r4, .45)}"/><path d="${bluffShade}" fill="${P.ground}" opacity=".6"/>${strata}${cracks}${ledges}${trail}${scrub}<path d="M-40 430 L60 418 L150 404 L240 386 L330 362 L410 340 L470 322 L510 318 L522 338" fill="none" stroke="${mix(P.r4, P.horizon, .25)}" stroke-opacity=".5" stroke-width="2"/>${fence}
+${treesOn(brow, 61, -20, 470, 28, 30, 64, P.ground, { kind: 'spruce', w: .52 })}${scree}
 <path d="${outcrop}" fill="${P.r5}"/><path d="M${W + 40} 430 L1480 445 L1400 470 L1330 500 L1290 540 L1310 548 L1350 516 L1416 490 L1490 466 L${W + 40} 452 Z" fill="${mix(P.r5, P.r4, .45)}"/><path d="M1300 575 L1340 545 L1420 520 L1500 500 L${W + 40} 490 M1285 615 L1330 585 L1410 560 L1500 540 L${W + 40} 530" fill="none" stroke="${P.ground}" stroke-opacity=".35" stroke-width="1.2"/>${wire}
 ${treesOn((x) => 432 + (W - x) * .03, 63, 1470, W + 20, 36, 44, 90, P.ground, { kind: 'spruce', w: .5 })}
 <path d="M-40 ${B} L-40 668 Q 400 650 800 672 T ${W + 40} 660 L${W + 40} ${B} Z" fill="${P.ground}"/>${treesOn((x) => 672 + Math.sin(x * .01) * 4, 83, -20, W + 20, 24, 22, 44, P.ground, { kind: 'spruce', w: .55, skip: (x) => x > 740 && x < 980 })}<path d="${bushes}" fill="${mix(P.ground, P.r5, .5)}"/>
