@@ -2,6 +2,7 @@
    GitHub strips CSS from a README, so every styled piece is an image; text is converted to paths so no font needs to load.
    Run `pnpm gen` after editing the lists below. */
 import opentype from 'opentype.js';
+import * as si from 'simple-icons';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -75,8 +76,46 @@ function button(theme, b) {
   ${disc ? '' : `<path transform="translate(${tx} ${r2(ty)})" d="${lbl.d}" fill="${ink}"/>`}</svg>`;
 }
 
+/* ---- tech badges: the résumé's four lines, one uniform badge each, brand glyph from Simple Icons where one exists ---- */
+export const TECH = [
+  ['Languages', [['Python', 'python'], ['C++', 'cplusplus'], ['C', 'c'], ['TypeScript', 'typescript'], ['JavaScript', 'javascript'], ['Java', 'openjdk'], ['Elixir', 'elixir'], ['SQL', 'mysql'], ['PHP', 'php'], ['HTML', 'html5'], ['CSS', 'css']]],
+  ['Web & Frameworks', [['React', 'react'], ['Next.js', 'nextdotjs'], ['Node.js', 'nodedotjs'], ['Flask', 'flask'], ['FastAPI', 'fastapi'], ['Laravel', 'laravel'], ['Tailwind', 'tailwindcss'], ['REST APIs'], ['GraphQL', 'graphql'], ['Vue.js', 'vuedotjs']]],
+  ['ML & AI', [['PyTorch', 'pytorch'], ['Scikit-Learn', 'scikitlearn'], ['TensorFlow', 'tensorflow'], ['XGBoost'], ['Fine-Tuning'], ['RAG'], ['Hugging Face', 'huggingface'], ['MCP', 'modelcontextprotocol'], ['MLflow', 'mlflow'], ['NumPy', 'numpy'], ['Pandas', 'pandas']]],
+  ['Systems & Tools', [['Linux', 'linux'], ['Git', 'git'], ['Docker', 'docker'], ['GCP', 'googlecloud'], ['Databricks', 'databricks'], ['PySpark', 'apachespark'], ['Delta Lake'], ['Redis', 'redis'], ['CI/CD', 'githubactions'], ['PostgreSQL', 'postgresql'], ['Claude Code', 'claude']]],
+];
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const slug = (s) => s.replace(/\+/g, 'p').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/* a brand colour that would vanish into the page ground falls back to the ink */
+const lum = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const glyphColor = (theme, hex) => { const L = lum(hex); return theme === 'dark' ? (L < .05 ? THEMES.dark.ink : hex) : (L > .6 ? THEMES.light.ink : hex); };
+
+function badge(theme, [label, icon]) {
+  const T = THEMES[theme], H = 24, fs = 11.5, padL = icon ? 9 : 11, padR = 11, ic = 12, gap = 6;
+  const lbl = text(F.sign, label, 0, 0, fs, .02), I = icon ? si['si' + icon[0].toUpperCase() + icon.slice(1)] : null;
+  if (icon && !I) throw new Error('no icon ' + icon);
+  const W = r2(padL + (I ? ic + gap : 0) + lbl.w + padR), tx = padL + (I ? ic + gap : 0), ty = H / 2 + fs * .34;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+  <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="6" fill="${T.ink}" fill-opacity=".06" stroke="${T.ink}" stroke-opacity=".3"/>
+  ${I ? `<path transform="translate(${padL} ${(H - ic) / 2}) scale(${r2(ic / 24)})" d="${I.path}" fill="${glyphColor(theme, '#' + I.hex)}"/>` : ''}
+  <path transform="translate(${tx} ${r2(ty)})" d="${lbl.d}" fill="${T.ink}"/></svg>`;
+}
+
+/* the row label: the site's kicker, small caps with a short orange tick */
+function kicker(theme, label) {
+  const T = THEMES[theme], fs = 11, up = label.toUpperCase(), lbl = text(F.sign, up, 0, 0, fs, .14), H = 18, tick = 14, gap = 8;
+  const W = r2(tick + gap + lbl.w + 2);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+  <rect x="0" y="${H / 2 - 1}" width="${tick}" height="2" rx="1" fill="${T.rule}"/>
+  <path transform="translate(${tick + gap} ${r2(H / 2 + fs * .34)})" d="${lbl.d}" fill="${T.ink}" fill-opacity=".72"/></svg>`;
+}
+
 for (const theme of Object.keys(THEMES)) {
   write(`hero-${theme}.svg`, hero(theme));
   for (const b of BUTTONS) write(`btn-${b.id}-${theme}.svg`, button(theme, b));
+  for (const [row, items] of TECH) { write(`k-${slug(row)}-${theme}.svg`, kicker(theme, row)); for (const it of items) write(`t-${slug(it[0])}-${theme}.svg`, badge(theme, it)); }
 }
+const pic = (base, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${base}-dark.svg"><img src="assets/${base}-light.svg" alt="${esc(alt)}"></picture>`;
+const block = TECH.map(([row, items]) => `<p>\n  ${pic('k-' + slug(row), row)}<br>\n${items.map((it) => '  ' + pic('t-' + slug(it[0]), it[0])).join('\n')}\n</p>`).join('\n\n');
+const R = path.join(ROOT, 'README.md'), md = fs.readFileSync(R, 'utf8'), a = md.indexOf('<!-- tech -->'), b = md.indexOf('<!-- /tech -->');
+if (a >= 0 && b > a) fs.writeFileSync(R, md.slice(0, a + 13) + '\n' + block + '\n' + md.slice(b));
 console.log('wrote', fs.readdirSync(OUT).filter((f) => f.endsWith('.svg')).length, 'svgs to assets/');

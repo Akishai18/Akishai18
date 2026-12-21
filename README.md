@@ -22,27 +22,63 @@
 <a href="https://akishai.com"><img src="https://raw.githubusercontent.com/Akishai18/Akishai18/banner/banner.jpg" alt="The valley at akishai.com as it looks right now: a fire lookout above a forest, the sky following the time of day in Toronto" width="100%"></a>
 <p align="center"><sub>The valley at <a href="https://akishai.com">akishai.com</a>, as it looks right now. The sky follows the clock in Toronto; this picture is retaken every hour.</sub></p>
 
-## 🚀 Technologies & Tools
-
-### Languages:
+<!-- tech -->
 <p>
-  <img src="https://github.com/user-attachments/assets/8db53362-f068-45da-8109-d3659c86060f" width="50"/>
-  <img src="https://github.com/user-attachments/assets/b627138c-64bc-4a82-a52b-85bca4eb5fba" width="50"/>
-  <img src="https://github.com/user-attachments/assets/94b0defe-dd68-4144-83e0-b07b6fe4833e" width="50"/>
-  <img src="https://github.com/user-attachments/assets/92840ad2-506d-4a70-b75d-751644ec7cd9" width="50"/>
-  <img src="https://github.com/user-attachments/assets/5cd9b772-51f7-4e68-bb80-da5e5145f5cf" width="50"/>
-  <img src="https://github.com/user-attachments/assets/cc101e72-332d-4ff8-ab50-dc5ca9cf9b59" width="50"/>
-  <img src="https://github.com/user-attachments/assets/bba10f36-9464-420c-a7cc-40876a6e6565" width="50"/>
-  <img src="https://github.com/user-attachments/assets/b918bfe5-b09f-4cad-b8c2-713f65fd49fb" width="50"/>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-languages-dark.svg"><img src="assets/k-languages-light.svg" alt="Languages"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-python-dark.svg"><img src="assets/t-python-light.svg" alt="Python"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-cpp-dark.svg"><img src="assets/t-cpp-light.svg" alt="C++"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-c-dark.svg"><img src="assets/t-c-light.svg" alt="C"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-typescript-dark.svg"><img src="assets/t-typescript-light.svg" alt="TypeScript"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-javascript-dark.svg"><img src="assets/t-javascript-light.svg" alt="JavaScript"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-java-dark.svg"><img src="assets/t-java-light.svg" alt="Java"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-elixir-dark.svg"><img src="assets/t-elixir-light.svg" alt="Elixir"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-sql-dark.svg"><img src="assets/t-sql-light.svg" alt="SQL"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-php-dark.svg"><img src="assets/t-php-light.svg" alt="PHP"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-html-dark.svg"><img src="assets/t-html-light.svg" alt="HTML"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-css-dark.svg"><img src="assets/t-css-light.svg" alt="CSS"></picture>
 </p>
 
-### Frameworks & Libraries:
 <p>
-  <img src="https://github.com/user-attachments/assets/77a26083-2575-4b-a879-60f3e9cab335" width="50"/>
-  <img src="https://github.com/user-attachments/assets/20ac070f-5ae0-482a-9f3b-8f2fc9361695" width="50"/>
-  <img src="https://github.com/user-attachments/assets/ce0afca5-52c0-49d6-937c-04f1e2ba1abb" width="85"/>
-  <img src="https://github.com/user-attachments/assets/5c6f1019-f1a7-434b-88c9-3550d3ce2f20" width="50"/>
-  <img src="https://github.com/user-attachments/assets/55628e92-4cf0-4987-9fef-1684b014e196" width="50"/>
-  <img src="https://github.com/user-attachments/assets/b8f3ed5f-9025-4295-ae1b-4d0b37ba5737" width="50"/>
-  <img src="https://github.com/user-attachments/assets/251b5086-29a9-44cf-b1a0-189930e6a61c" width="50"/>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-web-frameworks-dark.svg"><img src="assets/k-web-frameworks-light.svg" alt="Web &amp; Frameworks"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-react-dark.svg"><img src="assets/t-react-light.svg" alt="React"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-next-js-dark.svg"><img src="assets/t-next-js-light.svg" alt="Next.js"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-node-js-dark.svg"><img src="assets/t-node-js-light.svg" alt="Node.js"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-flask-dark.svg"><img src="assets/t-flask-light.svg" alt="Flask"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-fastapi-dark.svg"><img src="assets/t-fastapi-light.svg" alt="FastAPI"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-laravel-dark.svg"><img src="assets/t-laravel-light.svg" alt="Laravel"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-tailwind-dark.svg"><img src="assets/t-tailwind-light.svg" alt="Tailwind"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-rest-apis-dark.svg"><img src="assets/t-rest-apis-light.svg" alt="REST APIs"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-graphql-dark.svg"><img src="assets/t-graphql-light.svg" alt="GraphQL"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-vue-js-dark.svg"><img src="assets/t-vue-js-light.svg" alt="Vue.js"></picture>
 </p>
+
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-ml-ai-dark.svg"><img src="assets/k-ml-ai-light.svg" alt="ML &amp; AI"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-pytorch-dark.svg"><img src="assets/t-pytorch-light.svg" alt="PyTorch"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-scikit-learn-dark.svg"><img src="assets/t-scikit-learn-light.svg" alt="Scikit-Learn"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-tensorflow-dark.svg"><img src="assets/t-tensorflow-light.svg" alt="TensorFlow"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-xgboost-dark.svg"><img src="assets/t-xgboost-light.svg" alt="XGBoost"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-fine-tuning-dark.svg"><img src="assets/t-fine-tuning-light.svg" alt="Fine-Tuning"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-rag-dark.svg"><img src="assets/t-rag-light.svg" alt="RAG"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-hugging-face-dark.svg"><img src="assets/t-hugging-face-light.svg" alt="Hugging Face"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-mcp-dark.svg"><img src="assets/t-mcp-light.svg" alt="MCP"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-mlflow-dark.svg"><img src="assets/t-mlflow-light.svg" alt="MLflow"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-numpy-dark.svg"><img src="assets/t-numpy-light.svg" alt="NumPy"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-pandas-dark.svg"><img src="assets/t-pandas-light.svg" alt="Pandas"></picture>
+</p>
+
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-systems-tools-dark.svg"><img src="assets/k-systems-tools-light.svg" alt="Systems &amp; Tools"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-linux-dark.svg"><img src="assets/t-linux-light.svg" alt="Linux"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-git-dark.svg"><img src="assets/t-git-light.svg" alt="Git"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-docker-dark.svg"><img src="assets/t-docker-light.svg" alt="Docker"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-gcp-dark.svg"><img src="assets/t-gcp-light.svg" alt="GCP"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-databricks-dark.svg"><img src="assets/t-databricks-light.svg" alt="Databricks"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-pyspark-dark.svg"><img src="assets/t-pyspark-light.svg" alt="PySpark"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-delta-lake-dark.svg"><img src="assets/t-delta-lake-light.svg" alt="Delta Lake"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-redis-dark.svg"><img src="assets/t-redis-light.svg" alt="Redis"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-ci-cd-dark.svg"><img src="assets/t-ci-cd-light.svg" alt="CI/CD"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-postgresql-dark.svg"><img src="assets/t-postgresql-light.svg" alt="PostgreSQL"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-claude-code-dark.svg"><img src="assets/t-claude-code-light.svg" alt="Claude Code"></picture>
+</p>
+<!-- /tech -->
