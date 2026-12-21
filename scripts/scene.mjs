@@ -1,6 +1,7 @@
 /* A second valley for the banner: not a screenshot of the site but a new scene in its language. Flat layered ridges in the
    site's time-of-day palette, a bluff on the left, the lookout on a far peak, a river through the gap, the orb low behind
-   the ridges with the clouds lit from it. Drawn as one SVG at the given hour; no browser needed.
+   the ridges with the clouds lit from it. Drawn as one SVG at the given hour; no browser needed. The SVG carries its own
+   slow motion: clouds drift, stars twinkle, the lamp breathes.
    Usage: node scripts/scene.mjs [out.svg] [--t 12.5] */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,90 +32,122 @@ const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a)
 function palette(h) { let i = 0; while (i < STOPS.length - 2 && h >= STOPS[i + 1][0]) i++; const [h0, k0] = STOPS[i], [h1, k1] = STOPS[i + 1], t = sstep(h0, h1, h), A = KEYS[k0], B = KEYS[k1], P = {}; for (const k in A) P[k] = typeof A[k] === 'number' ? A[k] + (B[k] - A[k]) * t : mix(A[k], B[k], t); return P; }
 const P = palette(H);
 const lift = (c, t) => mix(c, P.horizon, t);
+const LAMP = '#ffcb52';
 
 /* ---- seeded shapes ---- */
 const rng = (seed) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-const W = 1600, HT = 700, fx = (n) => +n.toFixed(1);
+const W = 1600, HT = 700, B = HT + 20, fx = (n) => +n.toFixed(1);
 /* a ridge: a base line with waves and a few peaks, closed to the bottom */
-function ridge({ base, amp, freq, seed, peaks = [], x0 = -40, x1 = W + 40 }) {
+function ridge({ base, amp, freq, seed, peaks = [], x0 = -40, x1 = W + 40, rough = 0 }) {
   const r = rng(seed), ph = [r() * 7, r() * 7, r() * 7], pts = [];
-  for (let x = x0; x <= x1; x += 8) { let y = base + amp * (Math.sin(x * freq + ph[0]) * .6 + Math.sin(x * freq * 2.3 + ph[1]) * .3 + Math.sin(x * freq * 5.1 + ph[2]) * .1);
-    for (const [px, pw, ph2] of peaks) { const d = Math.abs(x - px) / pw; if (d < 1) y -= ph2 * (1 - d) * (1 - d * .35); }
+  for (let x = x0; x <= x1; x += 6) { let y = base + amp * (Math.sin(x * freq + ph[0]) * .6 + Math.sin(x * freq * 2.3 + ph[1]) * .3 + Math.sin(x * freq * 5.1 + ph[2]) * .1) + (r() - .5) * rough;
+    for (const [px, pw, ph2, sh = .35] of peaks) { const d = Math.abs(x - px) / pw; if (d < 1) y -= ph2 * (1 - d) * (1 - d * sh); }
     pts.push([x, y]); }
-  return { pts, d: `M${x0} ${HT + 20} ` + pts.map(([x, y]) => `L${fx(x)} ${fx(y)}`).join(' ') + ` L${x1} ${HT + 20} Z`, at: (x) => { const i = Math.max(0, Math.min(pts.length - 1, Math.round((x - x0) / 8))); return pts[i][1]; } };
+  return { pts, d: `M${x0} ${B} ` + pts.map(([x, y]) => `L${fx(x)} ${fx(y)}`).join(' ') + ` L${x1} ${B} Z`, at: (x) => { const i = Math.max(0, Math.min(pts.length - 1, Math.round((x - x0) / 6))); return pts[i][1]; } };
 }
-/* a pine: a narrow stack of three triangles, as on the site */
-const pine = (x, by, h, w) => { const t = by - h, a = w / 2; return `M${fx(x)} ${fx(t)} L${fx(x + a * .55)} ${fx(t + h * .38)} L${fx(x + a * .3)} ${fx(t + h * .36)} L${fx(x + a * .8)} ${fx(t + h * .68)} L${fx(x + a * .5)} ${fx(t + h * .66)} L${fx(x + a)} ${fx(by)} L${fx(x - a)} ${fx(by)} L${fx(x - a * .5)} ${fx(t + h * .66)} L${fx(x - a * .8)} ${fx(t + h * .68)} L${fx(x - a * .3)} ${fx(t + h * .36)} L${fx(x - a * .55)} ${fx(t + h * .38)} Z`; };
-function pinesOn(rg, seed, from, to, every, hmin, hmax, fill, skip = () => false) { const r = rng(seed); let d = ''; for (let x = from; x < to; x += every * (.6 + r() * .8)) { if (skip(x)) continue; const h = hmin + r() * (hmax - hmin); d += pine(x, rg.at(x) + 3, h, h * .42); } return `<path d="${d}" fill="${fill}"/>`; }
-/* a cumulus: a bank of discs over a flat base, the underside shaded softly, as the old banner's clouds were */
-function cloud(cx, cy, s, seed, k = 1) { const r = rng(seed); let top = ''; const n = 9 + Math.floor(r() * 5);
+/* the site's trees: a small pine for the distance, the drooping spruce up close (src/scripts/scene/util.ts) */
+const pine = (x, y, h, w) => `M${fx(x)} ${fx(y - h)}L${fx(x + w * .3)} ${fx(y - h * .66)}L${fx(x + w * .13)} ${fx(y - h * .66)}L${fx(x + w * .44)} ${fx(y - h * .36)}L${fx(x + w * .2)} ${fx(y - h * .36)}L${fx(x + w * .6)} ${fx(y + 2)}L${fx(x - w * .6)} ${fx(y + 2)}L${fx(x - w * .2)} ${fx(y - h * .36)}L${fx(x - w * .44)} ${fx(y - h * .36)}L${fx(x - w * .13)} ${fx(y - h * .66)}L${fx(x - w * .3)} ${fx(y - h * .66)}Z`;
+function spruce(x, by, h, w, r) {
+  const N = Math.round(8 + h / 46), top = by - h, trunk = h * .075, crown = by - trunk, step = (crown - top - h * .045) / N, R = [[x, top]], L = [];
+  for (let i = 0; i < N; i++) { const t = (i + 1) / N, env = w / 2 * (.1 + .9 * t ** .82), yi = top + h * .045 + (i + 1) * step;
+    for (const [s, A] of [[1, R], [-1, L]]) { const reach = env * (.8 + r() * .32) * (r() < .12 ? .78 : 1), dr = step * (.18 + r() * .22);
+      A.push([x + s * reach * .86, yi - step * .12 + dr * .5], [x + s * reach, yi + dr], [x + s * reach * (.38 + r() * .14), yi - step * (.08 + r() * .1)]); } }
+  const tw = Math.max(2.2, w * .04); R.push([x + tw, crown], [x + tw * 1.2, by + 4]); L.push([x - tw, crown], [x - tw * 1.2, by + 4]);
+  return 'M' + R.concat(L.reverse()).map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z'; }
+function treesOn(at, seed, from, to, every, hmin, hmax, fill, { skip = () => false, kind = 'pine', w = .42 } = {}) { const r = rng(seed); let d = ''; for (let x = from; x < to; x += every * (.6 + r() * .8)) { if (skip(x)) continue; const h = hmin + r() * (hmax - hmin); d += kind === 'pine' ? pine(x, at(x) + 3, h, h * w) : spruce(x, at(x) + 4, h, h * w, r); } return `<path d="${d}" fill="${fill}"/>`; }
+/* a cumulus: a bank of discs over a flat base, the underside shaded softly, drifting a little */
+function cloud(cx, cy, s, seed, k = 1, dur = 90) { const r = rng(seed); let top = ''; const n = 9 + Math.floor(r() * 5);
   for (let i = 0; i < n; i++) { const u = i / (n - 1), dx = (u - .5) * 2.4 * s * k, env = 1 - Math.pow(Math.abs(u - .5) * 2, 1.6) * .75, rr = s * (.3 + r() * .42) * env, dy = -rr * (.5 + r() * .5) * env; top += `<circle cx="${fx(cx + dx)}" cy="${fx(cy + dy)}" r="${fx(rr)}"/>`; }
   for (let i = 0; i < 4; i++) { const dx = (r() - .5) * 1.6 * s * k, rr = s * (.5 + r() * .3); top += `<circle cx="${fx(cx + dx)}" cy="${fx(cy - rr * .25)}" r="${fx(rr)}"/>`; }
-  const base = `<rect x="${fx(cx - 1.25 * s * k)}" y="${fx(cy - s * .12)}" width="${fx(2.5 * s * k)}" height="${fx(s * .3)}" rx="${fx(s * .15)}"/>`;
-  return `<g><clipPath id="cc${seed}"><g>${top}${base}</g></clipPath><g fill="${P.cloud}">${top}${base}</g><g clip-path="url(#cc${seed})"><rect x="${fx(cx - 3 * s * k)}" y="${fx(cy - s * .05)}" width="${fx(6 * s * k)}" height="${fx(s)}" fill="${P.cloudShade}" opacity=".5" filter="url(#soft)"/></g></g>`; }
+  const base = `<rect x="${fx(cx - 1.2 * s * k)}" y="${fx(cy - s * .22)}" width="${fx(2.4 * s * k)}" height="${fx(s * .4)}" rx="${fx(s * .2)}"/>`;
+  const drift = (r() - .5) * 30;
+  return `<g><animateTransform attributeName="transform" type="translate" values="0 0;${fx(drift)} 0;0 0" dur="${dur}s" repeatCount="indefinite"/><clipPath id="cc${seed}"><g>${top}${base}</g></clipPath><g fill="${P.cloud}" opacity=".96">${top}${base}</g><g clip-path="url(#cc${seed})"><rect x="${fx(cx - 3 * s * k)}" y="${fx(cy - s * .12)}" width="${fx(6 * s * k)}" height="${fx(s)}" fill="${P.cloudShade}" opacity=".55" filter="url(#soft)"/></g></g>`; }
+const streaks = [[120, 470, 260], [560, 488, 180], [1180, 478, 300], [1420, 462, 140]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="5" rx="2.5" fill="${P.cloud}" opacity=".55"/>`).join('');
 
-/* ---- the orb: sun by day, moon by night, on one arc; it sits low so the ridges catch it ---- */
+/* ---- the orb: sun by day, moon by night, on one low arc so the ridges catch it ---- */
 const day = H >= 6.2 && H < 19.2;
 const q = day ? (H - 6.2) / 13 : (((H + 24 - 19.2) % 24) / 11);
 const ox = 200 + q * (W - 400), oy = 530 - 250 * Math.pow(Math.sin(Math.PI * q), .6);
 const orbR = day ? 46 : 54, glow = day ? sstep(.1, .3, Math.sin(Math.PI * q)) * .8 + .2 : .55;
-/* a plain moon phase: days since a known new moon, the dark disc slid across the lit one */
 const phase = (() => { const d = (Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5; return (d / 29.530588853) % 1; })();
-const moonMask = `<mask id="mm"><rect x="${fx(ox - 70)}" y="${fx(oy - 70)}" width="140" height="140" fill="#fff"/><circle cx="${fx(ox + orbR * 2.2 * (phase < .5 ? -(1 - 2 * phase) : (2 * phase - 1)) * -1)}" cy="${fx(oy)}" r="${fx(orbR * 1.02)}" fill="#000"/></mask>`;
+const moonMask = `<mask id="mm"><rect x="${fx(ox - 70)}" y="${fx(oy - 70)}" width="140" height="140" fill="#fff"/><circle cx="${fx(ox - orbR * 2.2 * (phase < .5 ? -(1 - 2 * phase) : (2 * phase - 1)))}" cy="${fx(oy)}" r="${fx(orbR * 1.02)}" fill="#000"/></mask>`;
+const night = 1 - sstep(6.4, 7.6, H) + sstep(18.2, 19.6, H);
 
 /* ---- the land ---- */
-const far = ridge({ base: 455, amp: 26, freq: .006, seed: 11, peaks: [[1060, 250, 200], [1010, 60, 22], [1125, 70, 34], [1180, 90, 40], [760, 200, 60], [300, 240, 50], [600, 120, 24]] });
-const midR = ridge({ base: 510, amp: 22, freq: .009, seed: 23, peaks: [[560, 180, 60], [1380, 240, 70], [60, 220, 40]] });
+const back = ridge({ base: 430, amp: 18, freq: .005, seed: 7, peaks: [[520, 260, 70], [1320, 300, 60], [900, 160, 30]] });
+const far = ridge({ base: 455, amp: 26, freq: .006, seed: 11, rough: 1.2, peaks: [[1060, 250, 200, .2], [1010, 60, 22], [1125, 70, 34], [1180, 90, 40], [760, 200, 60], [300, 240, 50], [600, 120, 24], [1036, 22, 16], [1090, 26, 20], [1108, 14, 9], [985, 30, 12], [1150, 24, 14], [820, 60, 18], [700, 40, 10]] });
+const midR = ridge({ base: 510, amp: 22, freq: .009, seed: 23, rough: .8, peaks: [[560, 180, 60], [1380, 240, 70], [60, 220, 40]] });
 const lowR = ridge({ base: 560, amp: 18, freq: .012, seed: 37, peaks: [[400, 170, 48], [1250, 220, 55]] });
 const nearR = ridge({ base: 650, amp: 14, freq: .016, seed: 41, peaks: [[1500, 300, 70]] });
-/* the bluff: a block of rock on the left, its top sloping up to a prow, like the old banner's */
-const bluff = `M-40 ${HT + 20} L-40 430 L60 418 L150 404 L240 386 L330 362 L410 340 L470 322 L510 318 L522 338 L508 370 L512 410 L490 440 L482 490 L462 530 L456 580 L438 630 L420 ${HT + 20} Z`;
-const bluffShade = `M-40 ${HT + 20} L-40 478 L140 468 L320 452 L470 446 L482 490 L462 530 L456 580 L438 630 L420 ${HT + 20} Z`;
+
+/* the far peak: facets fanning from the summit, lit on the orb's side */
+const px = 1060, py = far.at(px) - 2, litSide = ox < px ? -1 : 1;
+function facets() { let s = ''; const D = [0, 40, 95, 160, 250]; for (const dir of [1, -1]) { const litf = dir === litSide; for (let i = 0; i < D.length - 1; i++) { const a = px + dir * D[i], b = px + dir * D[i + 1], ya = far.at(a) + (i ? 0 : -2), yb = far.at(b); const tone = litf ? lift(P.r1, [.42, .3, .22, .18][i]) : mix(P.r1, P.r2, [.55, .4, .28, .16][i]); s += `<path d="M${fx(px)} ${fx(py)} L${fx(a)} ${fx(ya)} L${fx(b)} ${fx(yb)} L${fx(b)} ${fx(yb + 90)} L${fx(a)} ${fx(ya + 90)} Z" fill="${tone}"/>`; } } const cap = `<path d="M${fx(px - 30)} ${fx(far.at(px - 30) + 2)} L${fx(px - 12)} ${fx(far.at(px - 12))} L${fx(px)} ${fx(py)} L${fx(px + 14)} ${fx(far.at(px + 14))} L${fx(px + 34)} ${fx(far.at(px + 34) + 2)} L${fx(px + 22)} ${fx(far.at(px + 22) + 26)} L${fx(px + 4)} ${fx(py + 18)} L${fx(px - 10)} ${fx(py + 32)} L${fx(px - 24)} ${fx(far.at(px - 24) + 20)} Z" fill="${lift(P.r1, .6)}"/>`; return `<g clip-path="url(#farClip)">${s}${cap}</g>`; }
+/* the lookout: four legs with cross braces, a deck, the cab with its lit windows, a roof; a wire runs down to a pole */
+const lookout = `<g transform="translate(${fx(px)} ${fx(py)})" fill="${P.r5}" stroke="${P.r5}">
+  <path d="M-9 0 L-6 -30 L6 -30 L9 0 Z" fill="none" stroke-width="1.6"/><path d="M-8 -8 L7 -22 M8 -8 L-7 -22 M-7.5 -15 L7.5 -15" stroke-width="1" fill="none"/>
+  <rect x="-12" y="-33" width="24" height="3" stroke="none"/><path d="M-12 -33 L-12 -38 M12 -33 L12 -38 M-12 -36 L12 -36" stroke-width="1" fill="none"/>
+  <rect x="-9" y="-50" width="18" height="17" stroke="none"/><rect x="-7" y="-47" width="14" height="7" fill="${LAMP}" stroke="none"/><rect x="-1" y="-47" width="1.6" height="7" stroke="none"/><rect x="-7" y="-43.4" width="14" height="1" stroke="none"/>
+  <path d="M-13 -50 L13 -50 L0 -57 Z" stroke="none"/></g>
+  <path d="M${fx(px + 12)} ${fx(py - 34)} Q ${fx(px + 70)} ${fx(py + 30)} ${fx(px + 120)} ${fx(far.at(px + 120) - 14)}" fill="none" stroke="${P.r5}" stroke-width="1.1"/><path d="M${fx(px + 120)} ${fx(far.at(px + 120) - 14)} V${fx(far.at(px + 120) + 2)}" stroke="${P.r5}" stroke-width="2"/>`;
+const lampGlow = `<circle cx="${fx(px)}" cy="${fx(py - 44)}" r="44" fill="url(#lg)" opacity="${fx(.25 + .75 * night)}"><animate attributeName="opacity" values="${fx(.25 + .75 * night)};${fx(.2 + .6 * night)};${fx(.25 + .75 * night)}" dur="5s" repeatCount="indefinite"/></circle>`;
+/* the river: a broad bend through the gap toward the viewer, lighter banks and a bright thread down its middle */
+const river = `M790 ${fx(lowR.at(790) + 4)} C 760 600, 905 615, 850 648 S 745 688, 790 ${B} L 935 ${B} C 905 680, 975 650, 920 628 S 850 585, 900 ${fx(lowR.at(900) + 4)} Z`;
+const riverBank = `M770 ${fx(lowR.at(770) + 2)} C 735 605, 915 620, 850 655 S 725 690, 770 ${B} L 955 ${B} C 920 680, 995 652, 930 626 S 835 580, 920 ${fx(lowR.at(920) + 2)} Z`;
+const riverThread = `M845 ${fx(lowR.at(845) + 6)} C 820 600, 930 620, 880 650 S 790 690, 840 ${B}`;
+/* the bluff: a rock mass leaning out over the valley, its top plane lit, strata on its face, a fence along its brow */
+const bluff = `M-40 ${B} L-40 430 L60 418 L150 404 L240 386 L330 362 L410 340 L470 322 L510 318 L522 338 L508 370 L512 410 L490 440 L482 490 L462 530 L456 580 L438 630 L420 ${B} Z`;
 const bluffTop = `M-40 430 L60 418 L150 404 L240 386 L330 362 L410 340 L470 322 L510 318 L522 338 L508 370 L470 372 L380 384 L260 404 L120 428 L-40 446 Z`;
-const outcrop = `M${W + 40} ${HT + 20} L${W + 40} 430 L1480 445 L1400 470 L1330 500 L1290 540 L1270 600 L1250 ${HT + 20} Z`;
-/* the lookout on the far peak: a small cab on legs, the lit window the only constant */
-const px = 1060, py = far.at(px) - 2;
-/* the lit face: the side the orb is on, lifted; a shadow face on the other */
-const lit = ox < px ? -1 : 1;
-const face = (dir, t) => `<path d="M${fx(px)} ${fx(py + 2)} L${fx(px + dir * 60)} ${fx(far.at(px + dir * 60) - 6)} L${fx(px + dir * 150)} ${fx(far.at(px + dir * 150) + 10)} L${fx(px + dir * 110)} ${fx(far.at(px + dir * 110) + 60)} L${fx(px + dir * 40)} ${fx(far.at(px + dir * 40) + 50)} Z" fill="${t}"/>`;
-const faces = face(lit, lift(P.r1, .34)) + face(-lit, mix(P.r1, P.r2, .45));
-const lookout = `<g transform="translate(${fx(px)} ${fx(py)})"><path d="M-7 0 L-5 -22 L5 -22 L7 0 Z M-9 -22 L9 -22 L9 -36 L-9 -36 Z" fill="${P.r5}"/><path d="M-11 -36 L11 -36 L0 -41 Z" fill="${P.r5}"/><rect x="-7" y="-33" width="14" height="6" fill="#ffcb52"/><rect x="-1" y="-33" width="1.6" height="6" fill="${P.r5}"/><path d="M-5 -22 L-5 -4 M5 -22 L5 -4" stroke="${P.r5}" stroke-width="1.2"/></g>`;
-const lampGlow = `<circle cx="${fx(px)}" cy="${fx(py - 30)}" r="38" fill="url(#lg)" opacity="${fx(.9 * (1 - sstep(6.6, 8, H)) * (1 - (1 - sstep(17.5, 19.5, H)) * (day ? 1 : 0)) + .15)}"/>`;
-/* the river, through the gap below the low ridge, towards the viewer */
-const river = `M820 ${fx(lowR.at(820) + 6)} C 790 600, 900 620, 860 650 S 760 690, 800 ${HT + 20} L 900 ${HT + 20} C 880 680, 940 650, 900 630 S 860 585, 880 ${fx(lowR.at(880) + 6)} Z`;
-/* stars: a fixed field, up with the dark */
-const sr = rng(2026); let stars = ''; for (let i = 0; i < 160; i++) { const x = sr() * W, y = Math.pow(sr(), 1.5) * 330, r = .5 + sr() * 1; stars += `<circle cx="${fx(x)}" cy="${fx(y)}" r="${fx(r)}" opacity="${fx(.25 + sr() * .6)}"/>`; }
-/* the wire from the outcrop's posts, as the site strings from the tower */
+const bluffShade = `M-40 ${B} L-40 478 L140 468 L320 452 L470 446 L482 490 L462 530 L456 580 L438 630 L420 ${B} Z`;
+const brow = (x) => 430 - (x + 40) * .2; /* the top edge, for what stands on it */
+let strata = ''; for (const dy of [34, 62, 98, 140, 190]) strata += `<path d="M-40 ${fx(446 + dy)} L120 ${fx(428 + dy)} L260 ${fx(404 + dy)} L380 ${fx(384 + dy)} L470 ${fx(372 + dy)} L${fx(508 - dy * .15)} ${fx(370 + dy)}" fill="none" stroke="${P.ground}" stroke-opacity=".35" stroke-width="1.2"/>`;
+let fence = ''; { const posts = []; for (let x = 20; x < 500; x += 58) posts.push([x, brow(x)]); fence += `<path d="${posts.map(([x, y], i) => (i ? 'Q' + fx((x + posts[i - 1][0]) / 2) + ' ' + fx((y + posts[i - 1][1]) / 2 - 11) + ' ' : 'M') + fx(x) + ' ' + fx(y - 15)).join(' ')}" fill="none" stroke="${P.ground}" stroke-width="1.2"/>`; for (const [x, y] of posts) fence += `<path d="M${fx(x)} ${fx(y + 2)} V${fx(y - 17)}" stroke="${P.ground}" stroke-width="2.4"/>`; }
+const outcrop = `M${W + 40} ${B} L${W + 40} 430 L1480 445 L1400 470 L1330 500 L1290 540 L1270 600 L1250 ${B} Z`;
 const wire = `<path d="M1300 505 Q 1360 560 1420 520 T 1540 500" fill="none" stroke="${P.ground}" stroke-width="1.4"/><path d="M1300 505 L1300 470 M1420 520 L1420 486 M1540 500 L1540 462" stroke="${P.ground}" stroke-width="2.4"/>`;
+/* stars in three twinkling groups, up with the dark; birds by day */
+const sr = rng(2026); const starG = ['', '', '']; for (let i = 0; i < 190; i++) { const x = sr() * W, y = Math.pow(sr(), 1.5) * 360, r = .5 + sr() * 1.1; starG[i % 3] += `<circle cx="${fx(x)}" cy="${fx(y)}" r="${fx(r)}" opacity="${fx(.25 + sr() * .6)}"/>`; }
+const stars = starG.map((g, i) => `<g>${g}<animate attributeName="opacity" values="1;.55;1" dur="${4 + i * 1.7}s" begin="${i * 1.1}s" repeatCount="indefinite"/></g>`).join('');
+const birds = day ? [[1300, 150, 7], [1326, 162, 6], [1348, 148, 5], [420, 190, 6]].map(([x, y, s]) => `<path d="M${x - s} ${y} q ${s * .5} -${s * .6} ${s} 0 q ${s * .5} -${s * .6} ${s} 0" fill="none" stroke="${P.ground}" stroke-opacity="${fx(.6 * (1 - night))}" stroke-width="1.3"/>`).join('') : '';
+const bushes = (() => { const r = rng(77); let d = ''; for (let x = -20; x < W + 20; x += 18 + r() * 30) { const rr = 8 + r() * 14, y = 676 + r() * 10; d += `M${fx(x - rr)} ${B} A${fx(rr)} ${fx(rr * .8)} 0 0 1 ${fx(x + rr)} ${B} Z`; } return d; })();
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HT}" viewBox="0 0 ${W} ${HT}" role="img" aria-label="A valley at ${Math.floor(H)}:${String(Math.round((H % 1) * 60)).padStart(2, '0')} in Toronto: a fire lookout on a far peak, ridges, a river and the ${day ? 'sun' : 'moon'} low in the sky">
 <defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.zenith}"/><stop offset=".55" stop-color="${P.mid}"/><stop offset="1" stop-color="${P.horizon}"/></linearGradient>
   <radialGradient id="og"><stop offset="0" stop-color="${P.orb}" stop-opacity="${fx(.55 * glow)}"/><stop offset=".35" stop-color="${P.orb}" stop-opacity="${fx(.18 * glow)}"/><stop offset="1" stop-color="${P.orb}" stop-opacity="0"/></radialGradient>
-  <radialGradient id="lg"><stop offset="0" stop-color="#ffcb52" stop-opacity=".45"/><stop offset="1" stop-color="#ffcb52" stop-opacity="0"/></radialGradient>
+  <radialGradient id="hg" cx="${fx(ox / W)}" cy="1" r=".7"><stop offset="0" stop-color="${P.horizon}" stop-opacity="${fx(.5 * glow)}"/><stop offset="1" stop-color="${P.horizon}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lg"><stop offset="0" stop-color="${LAMP}" stop-opacity=".5"/><stop offset="1" stop-color="${LAMP}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.horizon}" stop-opacity="0"/><stop offset="1" stop-color="${P.horizon}" stop-opacity="1"/></linearGradient>
+  <linearGradient id="thread" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.orb}" stop-opacity=".9"/><stop offset="1" stop-color="${P.orb}" stop-opacity=".15"/></linearGradient>
   <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-  <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.horizon}" stop-opacity="0"/><stop offset="1" stop-color="${P.horizon}" stop-opacity="${fx(P.fog * .9)}"/></linearGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .14 0"/></filter>
+  <clipPath id="farClip"><path d="${far.d}"/></clipPath>
   ${day ? '' : moonMask}
 </defs>
 <rect width="${W}" height="${HT}" fill="url(#sky)"/>
+<rect width="${W}" height="${HT}" fill="url(#hg)"/>
 <g fill="#eef4ff" opacity="${fx(P.stars)}">${stars}</g>
 <circle cx="${fx(ox)}" cy="${fx(oy)}" r="${orbR * 4.2}" fill="url(#og)"/>
 <circle cx="${fx(ox)}" cy="${fx(oy)}" r="${orbR}" fill="${P.orb}" ${day ? '' : 'mask="url(#mm)"'}/>
-${cloud(230, 420, 95, 3, 1.3)}${cloud(1360, 400, 110, 5, 1.25)}${cloud(700, 445, 70, 7, 1.5)}${cloud(1010, 455, 58, 9, 1.1)}
-<path d="${far.d}" fill="${lift(P.r1, .18)}"/>${faces}${lampGlow}${lookout}
-<rect x="0" y="380" width="${W}" height="120" fill="url(#fog)"/>
+${birds}
+<path d="${back.d}" fill="${lift(P.r1, .5)}"/>${streaks}
+${cloud(230, 420, 95, 3, 1.3, 110)}${cloud(1360, 400, 110, 5, 1.25, 130)}${cloud(700, 445, 70, 7, 1.5, 95)}${cloud(1010, 455, 58, 9, 1.1, 120)}
+<path d="${far.d}" fill="${lift(P.r1, .18)}"/>${facets()}${lampGlow}${lookout}
+<rect x="0" y="390" width="${W}" height="130" fill="url(#fog)" opacity="${fx(P.fog * .9)}"/>
 <path d="${midR.d}" fill="${lift(P.r2, .08)}"/>
-${pinesOn(midR, 51, 0, W, 26, 10, 18, mix(P.r2, P.r3, .6), (x) => x > 780 && x < 940)}
+${treesOn(midR.at, 51, 0, W, 22, 9, 16, mix(P.r2, P.r3, .6), { skip: (x) => x > 760 && x < 950 })}
+<rect x="0" y="470" width="${W}" height="110" fill="url(#fog)" opacity="${fx(P.fog * .7)}"/>
 <path d="${lowR.d}" fill="${P.r3}"/>
-<path d="${river}" fill="${P.lake}" opacity=".85"/>
-${pinesOn(lowR, 53, 0, W, 22, 16, 30, mix(P.r3, P.r4, .6), (x) => x > 790 && x < 930)}
+<path d="${riverBank}" fill="${mix(P.r3, P.lake, .35)}"/><path d="${river}" fill="${P.lake}" opacity=".9"/><path d="${riverThread}" fill="none" stroke="url(#thread)" stroke-width="5" stroke-linecap="round"/>
+${treesOn(lowR.at, 53, 0, W, 18, 14, 28, mix(P.r3, P.r4, .6), { skip: (x) => x > 755 && x < 960 })}
+<rect x="0" y="540" width="${W}" height="110" fill="url(#fog)" opacity="${fx(P.fog * .5)}"/>
 <path d="${nearR.d}" fill="${P.r4}"/>
-${pinesOn(nearR, 57, 380, 1300, 30, 26, 48, mix(P.r4, P.r5, .7), (x) => x > 770 && x < 950)}
-<path d="${bluff}" fill="${P.r5}"/><path d="${bluffTop}" fill="${mix(P.r5, P.r4, .45)}"/><path d="${bluffShade}" fill="${P.ground}" opacity=".6"/>
-${pinesOn({ at: (x) => 432 - (x + 40) * .21 }, 61, -20, 470, 30, 26, 56, P.ground)}
-<path d="${outcrop}" fill="${P.r5}"/>${wire}
-${pinesOn({ at: (x) => 430 + (W - x) * .02 }, 63, 1470, W + 20, 40, 40, 80, P.ground)}
-<path d="M-40 ${HT + 20} L-40 668 Q 400 650 800 672 T ${W + 40} 660 L${W + 40} ${HT + 20} Z" fill="${P.ground}"/>
+${treesOn(nearR.at, 57, 380, 1300, 26, 26, 50, mix(P.r4, P.r5, .7), { skip: (x) => x > 740 && x < 980, kind: 'spruce', w: .5 })}
+<path d="${bluff}" fill="${P.r5}"/><path d="${bluffTop}" fill="${mix(P.r5, P.r4, .45)}"/><path d="${bluffShade}" fill="${P.ground}" opacity=".6"/>${strata}<path d="M-40 430 L60 418 L150 404 L240 386 L330 362 L410 340 L470 322 L510 318 L522 338" fill="none" stroke="${mix(P.r4, P.horizon, .25)}" stroke-opacity=".5" stroke-width="2"/>${fence}
+${treesOn(brow, 61, -20, 470, 28, 30, 64, P.ground, { kind: 'spruce', w: .52 })}
+<path d="${outcrop}" fill="${P.r5}"/><path d="M${W + 40} 430 L1480 445 L1400 470 L1330 500 L1290 540 L1310 548 L1350 516 L1416 490 L1490 466 L${W + 40} 452 Z" fill="${mix(P.r5, P.r4, .45)}"/><path d="M1300 575 L1340 545 L1420 520 L1500 500 L${W + 40} 490 M1285 615 L1330 585 L1410 560 L1500 540 L${W + 40} 530" fill="none" stroke="${P.ground}" stroke-opacity=".35" stroke-width="1.2"/>${wire}
+${treesOn((x) => 432 + (W - x) * .03, 63, 1470, W + 20, 36, 44, 90, P.ground, { kind: 'spruce', w: .5 })}
+<path d="M-40 ${B} L-40 668 Q 400 650 800 672 T ${W + 40} 660 L${W + 40} ${B} Z" fill="${P.ground}"/>${treesOn((x) => 672 + Math.sin(x * .01) * 4, 83, -20, W + 20, 24, 22, 44, P.ground, { kind: 'spruce', w: .55, skip: (x) => x > 740 && x < 980 })}<path d="${bushes}" fill="${mix(P.ground, P.r5, .5)}"/>
+<rect width="${W}" height="${HT}" filter="url(#grain)" style="mix-blend-mode:overlay" opacity=".5"/>
 </svg>`;
 fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
 fs.writeFileSync(out, svg);
