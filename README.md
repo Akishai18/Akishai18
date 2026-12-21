@@ -20,20 +20,15 @@
 
 <a href="https://akishai.com"><img src="https://raw.githubusercontent.com/Akishai18/Akishai18/banner/banner.svg" alt="A valley drawn in the colours of akishai.com at this hour in Toronto: a fire lookout on a far peak, ridges, a river, the sun or moon low in the sky" width="100%"></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-about-dark.svg"><img src="assets/k-about-light.svg" alt="About"></picture>
-
 I build software where being right matters: AI systems that have to hold up in production, trading research that has to survive out of sample, and the performance work underneath that keeps both fast. Most of what I ship sits where AI engineering meets quantitative finance, and I care as much about the evaluation harness and the hot path as about the idea itself.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-experience-dark.svg"><img src="assets/k-experience-light.svg" alt="Experience"></picture>
-- **Quantified Health**: fine-tuned a Gemini agent that dispenses prescription refills at 90%+ accuracy, as the third engineer at a seed-stage healthtech
-- **Nvestiv**: built semantic search over 20,000+ investor profiles for a multi-agent investment platform, and cut request latency 40%
-- **North P&amp;D**: shipped a marketplace for 5,000+ users and a custom LMS, end to end, for a small consultancy's clients
-- **Shoichet Lab, U of T**: machine learning that predicts drug release from hydrogel formulations
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-projects-dark.svg"><img src="assets/k-projects-light.svg" alt="Projects"></picture>
-- [**SignalM**](https://signalm.ca), building now: market regime forecasting, live with 50+ users, 86% out-of-sample accuracy across 500+ equities
-- [**Squawk**](https://www.squawk.fit): an AI copilot for air traffic control that catches wrong readbacks on the radio. Won Hack the North 2026
-- [**Apollo**](https://github.com/Akishai18/Apollo): plain-English trading ideas into validated strategies, with walk-forward testing over 10M+ point-in-time records
+- **SWE Intern @ Quantified Health** – Fine-tuned a Gemini agent that dispenses prescription refills at 90%+ accuracy, as the third engineer at a seed-stage healthtech
+- **SWE Intern @ Nvestiv** – Built semantic search over 20,000+ investor profiles for a multi-agent investment platform, and cut request latency 40%
+- **SWE Intern @ North P&amp;D** – Shipped a marketplace for 5,000+ users and a custom LMS, end to end, for the consultancy's clients
+- **ML Research Assistant @ Shoichet Lab, U of T** – Machine learning that predicts drug release from hydrogel formulations
+- **Building [SignalM](https://signalm.ca)** – Market regime forecasting, live with 50+ users, 86% out-of-sample accuracy across 500+ equities
+- **Won Hack the North 2026 with [Squawk](https://www.squawk.fit)** – An AI copilot for air traffic control that catches wrong readbacks on the radio
+- **Built [Apollo](https://github.com/Akishai18/Apollo)** – Plain-English trading ideas into validated strategies, walk-forward tested over 10M+ point-in-time records
 
 <!-- tech -->
 <p>
