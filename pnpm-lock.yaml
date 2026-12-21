@@ -1,0 +1,42 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      opentype.js:
+        specifier: ^2.0.2
+        version: 2.0.2
+      playwright-core:
+        specifier: ^1.66.1
+        version: 1.66.1
+      simple-icons:
+        specifier: ^16.41.0
+        version: 16.41.0
+
+packages:
+
+  opentype.js@2.0.2:
+    resolution: {integrity: sha512-LliKRkSHBh8+muxnIv+d+C09WDH8KOJWttdsbRDpekgfSet0KkhbVVFPci+W8D+ijV52VhPvTipL+6FuYL0F+w==}
+    hasBin: true
+
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  simple-icons@16.41.0:
+    resolution: {integrity: sha512-29nOUWjDlGmcPn2IOPbYRsvDDPnQgtI3WHv2Fm/BD4eVe8rtdf+h07v4rAEco0B/jx9H3vsFjPbKZzrbzs/xbQ==}
+    engines: {node: '>=0.12.18'}
+
+snapshots:
+
+  opentype.js@2.0.2: {}
+
+  playwright-core@1.66.1: {}
+
+  simple-icons@16.41.0: {}

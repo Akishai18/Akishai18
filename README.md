@@ -1,62 +1,96 @@
-# Hey there! I'm Akishai 👋
-![image](https://github.com/user-attachments/assets/9f1f94ca-9735-48e5-8833-a31256653b2a)
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <img src="assets/hero-light.svg" alt="Hey, I’m Akishai">
+  </picture>
+</div>
 
-I’m a developer on a mission to create, innovate, and push the boundaries of what's possible with technology. Passionate about AI, ML, and Quantitative Finance, I am eager to explore new advancements to build impactful solutions that turn bold ideas into reality.
-
-## A Little About Me
-- 🎓 **Software Engineering Student** at the University of Waterloo
-- 💻 Full-stack developer with a particular interest in **AI** and **Machine Learning**. I strive on building full-stack applications that incorporate cutting-edge technologies to solve problems.
-- 💡 I bring a background in **finance** and **leadership**, always looking for ways to merge my passions for finance and tech to build innovative solutions.
-- 📈 Deeply interested in the world of **quantitative finance**, especially at the intersection of **trading** and **engineering**, where complex algorithms meet market dynamics.  
-- 🤖 Constantly exploring new ways to learn, experiment, and create with technology.
-
-- Incoming SWE Intern @ Quantified Health
-- SWE Intern @ North P&D – Worked on client-facing projects across industries, delivering features such as CRM upgrades, custom LMS development, and a full-scale automotive marketplace platform.
-- SWE Intern @ Nvestiv – Developed a semantic search RAG application for investor information, leveraging vector databases, agent systems, with DuckDB MCP for contextual retrieval.
-- Research Assistant @ University Of Toronto in the Shoichet Lab - Applied machine learning to tissue engineering and drug delivery, developing machine - learning models to predict and optimize hydrogel-based therapeutic systems
-- Building [SignalM](https://www.signalm.ca) - a live market regime detection platform that detects and forecasts market regime shifts using unsupervised ML, factor analysis, and backtested allocation strategies, with live dashboards and multi-model probabilistic predictions for risk-aware portfolio management
-
-## 🚀 Technologies & Tools
-
-### Languages:
-<p>
-  <img src="https://github.com/user-attachments/assets/8db53362-f068-45da-8109-d3659c86060f" width="50"/>
-  <img src="https://github.com/user-attachments/assets/b627138c-64bc-4a82-a52b-85bca4eb5fba" width="50"/>
-  <img src="https://github.com/user-attachments/assets/94b0defe-dd68-4144-83e0-b07b6fe4833e" width="50"/>
-  <img src="https://github.com/user-attachments/assets/92840ad2-506d-4a70-b75d-751644ec7cd9" width="50"/>
-  <img src="https://github.com/user-attachments/assets/5cd9b772-51f7-4e68-bb80-da5e5145f5cf" width="50"/>
-  <img src="https://github.com/user-attachments/assets/cc101e72-332d-4ff8-ab50-dc5ca9cf9b59" width="50"/>
-  <img src="https://github.com/user-attachments/assets/bba10f36-9464-420c-a7cc-40876a6e6565" width="50"/>
-  <img src="https://github.com/user-attachments/assets/b918bfe5-b09f-4cad-b8c2-713f65fd49fb" width="50"/>
+<p align="center">
+  Software Engineering @ <a href="https://uwaterloo.ca">UWaterloo</a> &nbsp;·&nbsp; Incoming ML / AI Engineer Intern @ <a href="https://www.amd.com">AMD</a><br>
+  Building <a href="https://signalm.ca">SignalM</a> &nbsp;·&nbsp; AI systems, quantitative finance, performance engineering
 </p>
 
-### Frameworks & Libraries:
-<p>
-  <img src="https://github.com/user-attachments/assets/77a26083-2575-4bd9-a879-60f3e9cab335" width="50"/>
-  <img src="https://github.com/user-attachments/assets/20ac070f-5ae0-482a-9f3b-8f2fc9361695" width="50"/>
-  <img src="https://github.com/user-attachments/assets/ce0afca5-52c0-49d6-937c-04f1e2ba1abb" width="85"/>
-  <img src="https://github.com/user-attachments/assets/5c6f1019-f1a7-434b-88c9-3550d3ce2f20" width="50"/>
-  <img src="https://github.com/user-attachments/assets/55628e92-4cf0-4987-9fef-1684b014e196" width="50"/>
-  <img src="https://github.com/user-attachments/assets/b8f3ed5f-9025-4295-ae1b-4d0b37ba5737" width="50"/>
-  <img src="https://github.com/user-attachments/assets/251b5086-29a9-44cf-b1a0-189930e6a61c" width="50"/>
+<p align="center">
+  <a href="https://linkedin.com/in/akishai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn"></picture></a>
+  <a href="https://akishai.com/resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg"><img src="assets/btn-resume-light.svg" alt="Résumé"></picture></a>
+  <a href="https://akishai.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="akishai.com"></picture></a>
+  <a href="mailto:akishais18@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email"></picture></a>
+  <a href="https://x.com/Akishai_S"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-x-dark.svg"><img src="assets/btn-x-light.svg" alt="X"></picture></a>
 </p>
 
-## Let's Connect!
-- 📧 Email: [akishais18@gmail.com](mailto:akishais18@gmail.com)  
-- 🔗 LinkedIn: [Akishai Sabaratnasarma](https://www.linkedin.com/in/akishai-sabaratnasarma-300857182/)  
-- 🌐 Personal Website: [akishai.com](https://akishai.com)
+<a href="https://akishai.com"><img src="https://raw.githubusercontent.com/Akishai18/Akishai18/banner/banner.svg" alt="A valley drawn in the colours of akishai.com at this hour in Toronto: a fire lookout on a far peak, ridges, a river, the sun or moon low in the sky" width="100%"></a>
 
-<!--
+I'm an engineer and builder on a mission to push the boundaries of what's possible through technology. Across the years I've worked at three startups, built my own products, published research, started a hardware community and kept competing globally. Most of my work sits at the intersection of AI, machine learning and quantitative finance, and that's where I intend to continue building.
 
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-a-little-about-me-dark.svg"><img src="assets/h-a-little-about-me-light.svg" alt="A Little About Me"></picture></p>
 
-Here are some ideas to get you started:
+- **Prev SWE Intern @ Quantified Health** – Third engineer at a seed-stage health tech startup. Owned and built full-stack and AI systems for telemedicine clinics, from design to production, including a fine-tuned Gemini agent that handles prescription refills.
+- **Prev SWE Intern @ Nvestiv** – Worked on Iris, the multi-agent AI layer of an investment platform. Owned the retrieval the agents relied on, the Elixir execution layer, and the request paths that kept it fast.
+- **Prev SWE Intern @ North P&amp;D** – Shipped client systems end to end for a consultancy, from scoping to deployment, including a full marketplace platform and a custom LMS.
+- **ML Research Assistant @ Shoichet Lab, U of T** – Worked alongside an MIT postdoc on machine learning for drug delivery, building models that screen hydrogel formulations and validating them with controlled release studies.
+- **Building [SignalM](https://signalm.ca)** – A live platform that forecasts market regime shifts with unsupervised ML and lets users rebalance holdings against them.
+- **Won Hack the North 2026 with [Squawk](https://www.squawk.fit)** – An AI copilot for air traffic control that catches wrong readbacks on the radio and verifies them on radar.
+- **Building [Apollo](https://github.com/Akishai18/Apollo)** – Turns a natural-language trading idea into a validated strategy, with walk-forward testing and lookahead-bias prevention to reject overfit strategies.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-technologies-tools-dark.svg"><img src="assets/h-technologies-tools-light.svg" alt="Technologies &amp; Tools"></picture></p>
+
+<!-- tech -->
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-languages-dark.svg"><img src="assets/k-languages-light.svg" alt="Languages"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-python-dark.svg"><img src="assets/t-python-light.svg" alt="Python"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-cpp-dark.svg"><img src="assets/t-cpp-light.svg" alt="C++"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-c-dark.svg"><img src="assets/t-c-light.svg" alt="C"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-typescript-dark.svg"><img src="assets/t-typescript-light.svg" alt="TypeScript"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-javascript-dark.svg"><img src="assets/t-javascript-light.svg" alt="JavaScript"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-java-dark.svg"><img src="assets/t-java-light.svg" alt="Java"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-elixir-dark.svg"><img src="assets/t-elixir-light.svg" alt="Elixir"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-sql-dark.svg"><img src="assets/t-sql-light.svg" alt="SQL"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-php-dark.svg"><img src="assets/t-php-light.svg" alt="PHP"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-html-dark.svg"><img src="assets/t-html-light.svg" alt="HTML"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-css-dark.svg"><img src="assets/t-css-light.svg" alt="CSS"></picture>
+</p>
+
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-web-frameworks-dark.svg"><img src="assets/k-web-frameworks-light.svg" alt="Web &amp; Frameworks"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-react-dark.svg"><img src="assets/t-react-light.svg" alt="React"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-next-js-dark.svg"><img src="assets/t-next-js-light.svg" alt="Next.js"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-node-js-dark.svg"><img src="assets/t-node-js-light.svg" alt="Node.js"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-flask-dark.svg"><img src="assets/t-flask-light.svg" alt="Flask"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-fastapi-dark.svg"><img src="assets/t-fastapi-light.svg" alt="FastAPI"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-laravel-dark.svg"><img src="assets/t-laravel-light.svg" alt="Laravel"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-tailwind-dark.svg"><img src="assets/t-tailwind-light.svg" alt="Tailwind"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-rest-apis-dark.svg"><img src="assets/t-rest-apis-light.svg" alt="REST APIs"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-graphql-dark.svg"><img src="assets/t-graphql-light.svg" alt="GraphQL"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-vue-js-dark.svg"><img src="assets/t-vue-js-light.svg" alt="Vue.js"></picture>
+</p>
+
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-ml-ai-dark.svg"><img src="assets/k-ml-ai-light.svg" alt="ML &amp; AI"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-pytorch-dark.svg"><img src="assets/t-pytorch-light.svg" alt="PyTorch"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-scikit-learn-dark.svg"><img src="assets/t-scikit-learn-light.svg" alt="Scikit-Learn"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-tensorflow-dark.svg"><img src="assets/t-tensorflow-light.svg" alt="TensorFlow"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-xgboost-dark.svg"><img src="assets/t-xgboost-light.svg" alt="XGBoost"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-fine-tuning-dark.svg"><img src="assets/t-fine-tuning-light.svg" alt="Fine-Tuning"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-rag-dark.svg"><img src="assets/t-rag-light.svg" alt="RAG"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-hugging-face-dark.svg"><img src="assets/t-hugging-face-light.svg" alt="Hugging Face"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-mcp-dark.svg"><img src="assets/t-mcp-light.svg" alt="MCP"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-mlflow-dark.svg"><img src="assets/t-mlflow-light.svg" alt="MLflow"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-numpy-dark.svg"><img src="assets/t-numpy-light.svg" alt="NumPy"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-pandas-dark.svg"><img src="assets/t-pandas-light.svg" alt="Pandas"></picture>
+</p>
+
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/k-systems-tools-dark.svg"><img src="assets/k-systems-tools-light.svg" alt="Systems &amp; Tools"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-linux-dark.svg"><img src="assets/t-linux-light.svg" alt="Linux"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-git-dark.svg"><img src="assets/t-git-light.svg" alt="Git"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-docker-dark.svg"><img src="assets/t-docker-light.svg" alt="Docker"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-gcp-dark.svg"><img src="assets/t-gcp-light.svg" alt="GCP"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-databricks-dark.svg"><img src="assets/t-databricks-light.svg" alt="Databricks"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-pyspark-dark.svg"><img src="assets/t-pyspark-light.svg" alt="PySpark"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-delta-lake-dark.svg"><img src="assets/t-delta-lake-light.svg" alt="Delta Lake"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-redis-dark.svg"><img src="assets/t-redis-light.svg" alt="Redis"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-ci-cd-dark.svg"><img src="assets/t-ci-cd-light.svg" alt="CI/CD"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-postgresql-dark.svg"><img src="assets/t-postgresql-light.svg" alt="PostgreSQL"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/t-claude-code-dark.svg"><img src="assets/t-claude-code-light.svg" alt="Claude Code"></picture>
+</p>
+<!-- /tech -->
