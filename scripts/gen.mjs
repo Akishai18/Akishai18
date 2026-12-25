@@ -125,7 +125,8 @@ for (const theme of Object.keys(THEMES)) {
   for (const h of HEADINGS) write(`h-${slug(h)}-${theme}.svg`, heading(theme, h));
   for (const [row, items] of TECH) { write(`k-${slug(row)}-${theme}.svg`, kicker(theme, row)); for (const it of items) write(`t-${slug(it[0])}-${theme}.svg`, badge(theme, it)); }
 }
-const pic = (base, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${base}-dark.svg"><img src="assets/${base}-light.svg" alt="${esc(alt)}"></picture>`;
+const ASSET_BASE = 'https://akishai.com/gh/'; /* akishai.com proxies the assets dir; GitHub then camo-proxies them, so visitors never hit raw.githubusercontent.com */
+const pic = (base, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${ASSET_BASE}${base}-dark.svg"><img src="${ASSET_BASE}${base}-light.svg" alt="${esc(alt)}"></picture>`;
 const block = TECH.map(([row, items]) => `<p>\n  ${pic('k-' + slug(row), row)}<br>\n${items.map((it) => '  ' + pic('t-' + slug(it[0]), it[0])).join('\n')}\n</p>`).join('\n\n');
 const R = path.join(ROOT, 'README.md'), md = fs.readFileSync(R, 'utf8'), a = md.indexOf('<!-- tech -->'), b = md.indexOf('<!-- /tech -->');
 if (a >= 0 && b > a) fs.writeFileSync(R, md.slice(0, a + 13) + '\n' + block + '\n' + md.slice(b));

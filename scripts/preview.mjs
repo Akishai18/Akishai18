@@ -11,10 +11,9 @@ const { execFileSync } = await import('node:child_process'); execFileSync('node'
 const res = await fetch('https://api.github.com/markdown', { method: 'POST', headers: { accept: 'application/vnd.github+json', 'content-type': 'application/json' }, body: JSON.stringify({ text: md, mode: 'gfm', context: 'Akishai18/Akishai18' }) });
 if (!res.ok) { console.error('markdown api', res.status, await res.text()); process.exit(1); }
 let html = await res.text();
-/* GitHub's renderer leaves relative asset paths alone; point them at the working copy. Through `/raw/` links use the branch. */
-html = html.replace(/(src|srcset)="(?:\.\/)?assets\//g, `$1="file://${ROOT}/assets/`);
-/* the live banner lives on the `banner` branch; preview the local shot when there is one */
-html = html.replace(/https:\/\/raw\.githubusercontent\.com\/Akishai18\/Akishai18\/banner\/banner\.svg/g, `file://${OUT}/banner.svg`);
+/* the assets are served through akishai.com/gh/ in the real README; preview the working copy and the local banner shot instead */
+html = html.replace(/https:\/\/akishai\.com\/gh\/banner\.svg/g, `file://${OUT}/banner.svg`);
+html = html.replace(/(src|srcset)="https:\/\/akishai\.com\/gh\//g, `$1="file://${ROOT}/assets/`);
 fs.writeFileSync(path.join(OUT, 'readme.html'), html);
 
 const width = +(process.env.W || 896);
